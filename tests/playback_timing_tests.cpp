@@ -1,5 +1,5 @@
 #include "audio/AudioPlayer.h"
-#include "audio/NoteSoundMixer.h"
+#include "audio/PlaybackDsp.h"
 #include "audio/NoteSoundPlayer.h"
 #include "audio/PlaybackTiming.h"
 #include "controller/ChartController.h"
@@ -341,6 +341,79 @@ private slots:
         mixer.mix(late, onset - 1, 2, 0, 1.7, lateCue, hit, 4, 1);
         QCOMPARE(late[1], 0.0f);
         QCOMPARE(late[3], .25f);
+    }
+
+    void nativeMixLimitsPeaksAcrossOutputBuffers()
+    {
+        constexpr int frames = 600;
+        QVector<float> mix(frames * 2, .25f);
+        const float hit[] = {2.0f, -.5f};
+        NoteSoundMixer mixer;
+        mixer.mix(mix.data(), 0, frames, 0, 1, {300.0 / 48}, hit, 1, 1);
+        QCOMPARE(mix[600], 2.25f);
+        QCOMPARE(mix[601], -.25f);
+        mix[590] = 2.20f;
+        mix[592] = 2.21f;
+
+        QVector<float> output(frames * 2);
+        PlaybackLimiter limiter;
+        limiter.setBufferCapacity(frames);
+        limiter.render(output.data(), mix.data(), frames, 0);
+        QCOMPARE(output[0], .25f);
+        QVERIFY(output[590] < output[592]);
+        QVERIFY(output[592] < 1.0f);
+        QVERIFY(output[299 * 2] < .15f);
+        QCOMPARE(output[600], 1.0f);
+        QCOMPARE(output[601], -.25f / 2.25f);
+        QVERIFY(output[301 * 2] < .15f);
+        QVERIFY(output[510 * 2] > output[301 * 2]);
+
+        QVector<float> split(frames * 2);
+        limiter.reset();
+        for (int start = 0; start < frames; start += 100)
+        {
+            const auto preview = std::min(PlaybackLimiter::lookAheadFrames, frames - start - 100);
+            limiter.render(split.data() + start * 2, mix.constData() + start * 2, 100, preview);
+        }
+        QCOMPARE(split, output);
+    }
+
+    void nativeResamplerPreservesUnityAndRejectsAliases()
+    {
+        constexpr int frames = 4800;
+        constexpr double radiansPerHz = 6.283185307179586 / NoteSoundMixer::sampleRate;
+        QVector<float> source(frames * 12 * 2);
+        for (qsizetype i = 0; i < source.size() / 2; ++i)
+        {
+            source[i * 2] = float(.25 * std::sin(i * 3000 * radiansPerHz) +
+                                  .5 * std::sin(i * 18000 * radiansPerHz));
+            source[i * 2 + 1] = -source[i * 2];
+        }
+
+        PlaybackResampler resampler;
+        QVector<float> output(frames * 2);
+        constexpr double seekFrame = 4800.48;
+        resampler.render(output.data(), source.constData(), source.size() / 2, seekFrame, 0, frames, 1);
+        QVERIFY(std::equal(output.cbegin(), output.cend(), source.cbegin() + 4800 * 2));
+
+        const auto amplitude = [&](double frequency) {
+            double real = 0, imaginary = 0;
+            for (int i = 0; i < frames; ++i)
+            {
+                real += output[i * 2] * std::cos(i * frequency * radiansPerHz);
+                imaginary += output[i * 2] * std::sin(i * frequency * radiansPerHz);
+            }
+            return 2 * std::hypot(real, imaginary) / frames;
+        };
+        resampler.setRate(2);
+        resampler.render(output.data(), source.constData(), source.size() / 2, seekFrame, 0, frames, 1);
+        QVERIFY(std::abs(amplitude(6000) - .25) < .001);
+        QVERIFY(amplitude(12000) < .0005);
+
+        resampler.setRate(.5);
+        resampler.render(output.data(), source.constData(), source.size() / 2, seekFrame, 0, frames, 1);
+        QVERIFY(std::abs(amplitude(9000) - .5) < .001);
+        QVERIFY(amplitude(15000) < .0005);
     }
 
     void notesContinueWhilePaintIsNotAcknowledged()

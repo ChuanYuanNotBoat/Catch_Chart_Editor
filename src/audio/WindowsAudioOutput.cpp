@@ -1,5 +1,5 @@
 #include "WindowsAudioOutput.h"
-#include "NoteSoundMixer.h"
+#include "PlaybackDsp.h"
 #include "utils/PlaybackSpeed.h"
 
 #include <QAudioBuffer>
@@ -223,6 +223,11 @@ struct WindowsAudioOutput::Impl
             result = client->GetService(IID_PPV_ARGS(deviceClock.GetAddressOf()));
         if (SUCCEEDED(result))
             result = deviceClock->GetFrequency(&frequency);
+        if (SUCCEEDED(result))
+        {
+            mixBuffer.resize((capacity + PlaybackLimiter::lookAheadFrames) * channels);
+            limiter.setBufferCapacity(capacity);
+        }
         return SUCCEEDED(result) && frequency == 0 ? E_FAIL : result;
     }
 
@@ -260,47 +265,33 @@ struct WindowsAudioOutput::Impl
         const bool silent = !count || (musicSilent && !mixCues);
         if (!silent)
         {
-            auto *samples = reinterpret_cast<float *>(bytes);
-            auto *out = samples;
+            const auto previewFrames = std::min<qint64>(remaining - count, PlaybackLimiter::lookAheadFrames);
+            const auto renderFrames = count + previewFrames;
+            auto *samples = mixBuffer.data();
             if (musicSilent)
-                out = std::fill_n(out, count * channels, 0.0f);
-            for (UINT32 frame = 0; !musicSilent && frame < count; ++frame)
-            {
-                const double source = active.startFrame + (submitted + frame) * active.rate;
-                const auto first = std::min(static_cast<qint64>(source), pcm->frames - 1);
-                const auto next = std::min(first + 1, pcm->frames - 1);
-                const float t = static_cast<float>(source - first);
-                for (int channel = 0; channel < channels; ++channel)
-                {
-                    if (active.rate > 1.0)
-                    {
-                        // Average the source interval when decimating. A
-                        // point sample here aliases badly at high speeds.
-                        const double end = std::min(source + active.rate, active.endFrame);
-                        double sum = 0;
-                        for (auto index = first; index < end; ++index)
-                        {
-                            const double weight = std::min(end, double(index + 1)) -
-                                                  std::max(source, double(index));
-                            sum += pcm->samples[index * channels + channel] * weight;
-                        }
-                        *out++ = end > source ? gain * float(sum / (end - source)) : 0.0f;
-                        continue;
-                    }
-                    const float a = pcm->samples[first * channels + channel];
-                    const float b = pcm->samples[next * channels + channel];
-                    *out++ = gain * (a + t * (b - a));
-                }
-            }
+                std::fill_n(samples, renderFrames * channels, 0.0f);
+            else
+                resampler.render(samples, pcm->samples, pcm->frames, active.startFrame, submitted,
+                                 renderFrames, gain);
             if (mixCues)
             {
                 const double correctionMs = cue.offsetMs + cue.latencyMs * active.rate;
-                noteMixer.mix(samples, submitted, count,
-                              active.startFrame + correctionMs * framesPerMs,
+                const double cueStart = active.startFrame + correctionMs * framesPerMs;
+                noteMixer.mix(samples, submitted, count, cueStart,
                               active.rate, cue.timesMs, cue.sample->samples, cue.sample->frames, cue.gain);
+                if (previewFrames)
+                {
+                    auto previewMixer = noteMixer;
+                    previewMixer.mix(samples + count * channels, submitted + count, previewFrames, cueStart,
+                                     active.rate, cue.timesMs, cue.sample->samples, cue.sample->frames, cue.gain);
+                }
             }
-            std::fill_n(out, (available - count) * channels, 0.0f);
+            auto *output = reinterpret_cast<float *>(bytes);
+            limiter.render(output, samples, count, previewFrames);
+            std::fill_n(output + count * channels, (available - count) * channels, 0.0f);
         }
+        else if (count)
+            limiter.reset();
         const HRESULT releaseResult = render->ReleaseBuffer(available, silent ? AUDCLNT_BUFFERFLAGS_SILENT : 0);
         if (SUCCEEDED(releaseResult))
             submitted += count;
@@ -357,6 +348,8 @@ struct WindowsAudioOutput::Impl
                 submitted = 0;
                 cursorBase = 0;
                 noteMixer.reset();
+                limiter.reset();
+                resampler.setRate(active.rate);
                 if (FAILED(apartment.result))
                     result = apartment.result;
                 else
@@ -435,6 +428,9 @@ struct WindowsAudioOutput::Impl
     Clock clock;
     NoteSound noteSound;
     NoteSoundMixer noteMixer;
+    PlaybackResampler resampler;
+    PlaybackLimiter limiter;
+    std::vector<float> mixBuffer;
     std::shared_ptr<const Pcm> activeSample;
     double lastCurrentFrame = 0;
     Event command;

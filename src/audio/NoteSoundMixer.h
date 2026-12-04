@@ -55,10 +55,7 @@ public:
                     cue[channel] += sample[offset + channel];
             }
             for (int channel = 0; channel < channels; ++channel)
-            {
-                if (cue[channel] != 0.0f)
-                    output[channel] = std::clamp(output[channel] + gain * cue[channel], -1.0f, 1.0f);
-            }
+                output[channel] += gain * cue[channel];
         }
     }
 
