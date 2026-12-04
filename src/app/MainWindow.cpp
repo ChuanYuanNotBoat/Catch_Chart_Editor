@@ -3228,6 +3228,26 @@ QString MainWindow::beatmapRootPath() const
     return Settings::instance().defaultBeatmapPath();
 }
 
+QString MainWindow::chartPackName(const QString &sourceChartPath) const
+{
+    if (sourceChartPath.isEmpty())
+        return {};
+
+    const QDir chartDirectory = QFileInfo(sourceChartPath).absoluteDir();
+    const QString chartLocation = chartDirectory.absolutePath();
+    if (SessionPathUtils::isPathInsideRoot(d->importedPackDirectory, chartLocation))
+        return d->importedPackName;
+
+    const QDir library(beatmapRootPath());
+    if (SessionPathUtils::isPathInsideRoot(library.absolutePath(), chartLocation))
+    {
+        const QString relativePath = library.relativeFilePath(chartLocation);
+        if (relativePath != QStringLiteral("."))
+            return relativePath.section('/', 0, 0);
+    }
+    return chartDirectory.dirName();
+}
+
 void MainWindow::enqueueDocumentTransaction(DocumentTransaction transaction)
 {
     if (!transaction)
@@ -3461,6 +3481,8 @@ void MainWindow::clearWorkingCopySession(bool removeWorkingFile)
         removePathRecursively(workingSessionDirFromWorkingPath(d->workingChartPath));
     d->workingChartPath.clear();
     d->sourceChartPath.clear();
+    d->importedPackDirectory.clear();
+    d->importedPackName.clear();
     if (d->canvas)
         d->canvas->setSourceChartPath(QString());
     removeRecoveryState();
@@ -4168,6 +4190,7 @@ void MainWindow::loadChartFile(const QString &filePath,
     const QString previousWorkingChartPath = d->workingChartPath;
 
     QString actualChartPath = filePath;
+    QString importedPackDirectory;
     QFileInfo fi(filePath);
     if (fi.suffix().toLower() == "mcz")
     {
@@ -4238,6 +4261,9 @@ void MainWindow::loadChartFile(const QString &filePath,
 
             Settings::instance().setLastProjectPath(beatmapDir);
         }
+
+        if (SessionPathUtils::isPathInsideRoot(targetDir, QFileInfo(actualChartPath).absolutePath()))
+            importedPackDirectory = targetDir;
     }
 
     closePluginPanels(tr("Plugin panels were closed after chart switch."));
@@ -4248,6 +4274,7 @@ void MainWindow::loadChartFile(const QString &filePath,
         [this,
          filePath,
          actualChartPath,
+         importedPackDirectory,
          previousWorkingChartPath,
          completion = std::move(completion)](bool copied,
                                               const QString &workingChartPath,
@@ -4273,6 +4300,7 @@ void MainWindow::loadChartFile(const QString &filePath,
                 [this,
                  filePath,
                  actualChartPath,
+                 importedPackDirectory,
                  previousWorkingChartPath,
                  workingChartPath,
                  completion = std::move(completion)](bool parsed,
@@ -4325,6 +4353,17 @@ void MainWindow::loadChartFile(const QString &filePath,
                     d->sourceChartPath = actualChartPath;
                     d->workingChartPath = workingChartPath;
                     d->currentChartPath = actualChartPath;
+                    if (!importedPackDirectory.isEmpty())
+                    {
+                        d->importedPackDirectory = importedPackDirectory;
+                        d->importedPackName = QFileInfo(filePath).completeBaseName();
+                    }
+                    else if (!SessionPathUtils::isPathInsideRoot(d->importedPackDirectory,
+                                                                 QFileInfo(actualChartPath).absolutePath()))
+                    {
+                        d->importedPackDirectory.clear();
+                        d->importedPackName.clear();
+                    }
                     d->editStatisticsChartPath = actualChartPath;
                     d->editStatistics = loadEditorStats(actualChartPath);
                     d->editSessionTimer.restart();
@@ -4848,8 +4887,24 @@ void MainWindow::exportMczInternal(bool pureMode)
         return;
     }
 
+    const bool exportProject = d->reviewWorkspace && d->reviewWorkspace->projectMode();
+    QString exportChartPath = d->workingChartPath;
+    if (exportChartPath.isEmpty() || !QFile::exists(exportChartPath))
+        exportChartPath = d->currentChartPath;
+
     QString suggestedStem;
-    if (d->chartController && d->chartController->chart())
+    if (!exportProject)
+    {
+        QDirIterator charts(QFileInfo(exportChartPath).absolutePath(), {QStringLiteral("*.mc")},
+                            QDir::Files, QDirIterator::Subdirectories);
+        if (charts.hasNext())
+        {
+            charts.next();
+            if (charts.hasNext())
+                suggestedStem = sanitizeFileStem(chartPackName(d->currentChartPath));
+        }
+    }
+    if (suggestedStem.isEmpty() && d->chartController && d->chartController->chart())
         suggestedStem = sanitizeFileStem(d->chartController->chart()->meta().title);
     if (suggestedStem.isEmpty())
         suggestedStem = sanitizeFileStem(QFileInfo(d->currentChartPath).completeBaseName());
@@ -4884,7 +4939,7 @@ void MainWindow::exportMczInternal(bool pureMode)
         Logger::info(QString("MainWindow::exportMczInternal - Exporting to: %1 (mode=%2)")
                          .arg(fileName, pureMode ? "pure" : "full"));
 
-        if(d->reviewWorkspace && d->reviewWorkspace->projectMode()) {
+        if(exportProject) {
             QTemporaryDir staging;
             QString error;
             const QString chart=staging.filePath("chart.mc");
@@ -4901,10 +4956,6 @@ void MainWindow::exportMczInternal(bool pureMode)
         // currentChartPath is the last explicitly saved source .mc and can lag behind
         // the in-memory editor state. Snapshot the current chart into the working copy
         // first so metadata changes (notably offset) are included in the MCZ.
-        QString exportChartPath = d->workingChartPath;
-        if (exportChartPath.isEmpty() || !QFile::exists(exportChartPath))
-            exportChartPath = d->currentChartPath;
-
         if (!d->chartController || !d->chartController->chart() ||
             !ChartIO::save(exportChartPath, *d->chartController->chart()))
         {

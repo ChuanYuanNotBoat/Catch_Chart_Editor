@@ -153,6 +153,7 @@ private:
     void registerShortcutAction(QAction *action, const QString &actionId, const QKeySequence &defaultShortcut);
     void updatePlaybackAvailability(bool canPlay);
     QString beatmapRootPath() const; // Return beatmap root directory.
+    QString chartPackName(const QString &sourceChartPath) const;
     void exportMczInternal(bool pureMode);
     void showInfoCenter(int initialTab);
     void applySidebarTheme();

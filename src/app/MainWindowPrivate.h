@@ -170,6 +170,8 @@ public:
     QString currentChartPath;
     QString sourceChartPath;
     QString workingChartPath;
+    QString importedPackDirectory;
+    QString importedPackName;
     quint64 documentGeneration = 1;
     bool isModified = false;
     bool isLoadingChart = false;

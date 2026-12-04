@@ -940,6 +940,17 @@ bool MainWindow::runPluginActionWithMeta(const QVariantMap &meta)
             return false;
 
         auto entries = actionContext.value("export_difficulties").toList();
+        if (entries.size() > 1)
+        {
+            QString packName;
+            if (exportProject)
+                packName = QFileInfo(d->reviewWorkspace->projectPath()).completeBaseName();
+            if (packName.isEmpty())
+                packName = chartPackName(sourceChartPath);
+            if (packName.isEmpty() && exportProject)
+                packName = QStringLiteral("project");
+            actionContext.insert(QStringLiteral("pack_name"), packName);
+        }
         if (exportProject)
         {
             stagedCharts = std::make_shared<QTemporaryDir>();

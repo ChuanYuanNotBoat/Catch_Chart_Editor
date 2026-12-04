@@ -72,6 +72,10 @@ public:
     {
         return m_bundle.project;
     }
+    const QString &projectPath() const
+    {
+        return m_projectPath;
+    }
     QJsonObject revision() const
     {
         return m_revision;

@@ -11,6 +11,7 @@
 #include <QDataStream>
 #include <QDir>
 #include <QFile>
+#include <QFileDialog>
 #include <QImage>
 #include <QMediaPlayer>
 #include <QMessageBox>
@@ -196,6 +197,55 @@ private slots:
         QCOMPARE(extractedCharts.size(), 1);
         QCOMPARE(QFileInfo(extractedCharts.first().first).fileName(), QString("chart.with.dots.mc"));
         QCOMPARE(readFile(extractedCharts.first().first + ".analysis-config.json"), editedConfig);
+    }
+
+    void mczExportSuggestsPackNameForMultipleDifficulties()
+    {
+        const QDir pack(m_temp.filePath("Original Pack.v2"));
+        const QDir single(m_temp.filePath("Single Folder"));
+        QVERIFY(QDir().mkpath(pack.absolutePath()));
+        QVERIFY(QDir().mkpath(single.absolutePath()));
+
+        MetaData easyMeta;
+        easyMeta.title = "Easy Song";
+        MetaData hardMeta;
+        hardMeta.title = "Hard Song";
+        const QString easy = pack.filePath("easy.mc");
+        const QString hard = pack.filePath("hard.mc");
+        const QString singleChart = single.filePath("easy.mc");
+        QVERIFY(ChartIO::save(easy, ChartIO::createDefaultChart(easyMeta)));
+        QVERIFY(ChartIO::save(hard, ChartIO::createDefaultChart(hardMeta)));
+        QVERIFY(ChartIO::save(singleChart, ChartIO::createDefaultChart(easyMeta)));
+
+        ChartController charts;
+        SelectionController selection;
+        AudioPlayer audio;
+        PlaybackController playback(&audio);
+        MainWindow window(&charts, &selection, &playback, new Skin);
+        QCoreApplication::processEvents();
+
+        for (const QString &chartPath : {easy, hard, singleChart})
+        {
+            QString error;
+            QVERIFY2(window.loadChartForAutomation(chartPath, &error), qPrintable(error));
+            const QString expected = chartPath == singleChart ? "Easy Song.mcz" : "Original Pack.v2.mcz";
+            for (const char *action : {"exportMcz", "exportMczPure"})
+            {
+                QString suggested;
+                QTimer dialogProbe;
+                dialogProbe.setSingleShot(true);
+                connect(&dialogProbe, &QTimer::timeout, this, [&suggested] {
+                    if (auto *dialog = qobject_cast<QFileDialog *>(QApplication::activeModalWidget()))
+                    {
+                        suggested = QFileInfo(dialog->selectedFiles().value(0)).fileName();
+                        dialog->reject();
+                    }
+                });
+                dialogProbe.start(0);
+                QVERIFY(QMetaObject::invokeMethod(&window, action, Qt::DirectConnection));
+                QCOMPARE(suggested, expected);
+            }
+        }
     }
 
     void localLongAudioReadOnly()
