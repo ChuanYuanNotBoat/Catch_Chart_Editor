@@ -3572,6 +3572,28 @@ Open the **History** tab for collapsible long update notes.</source>
         <source>Review</source>
         <translation>レビュー</translation>
     </message>
+
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="2193"/>
+        <source>Catch Tolerance Overlay</source>
+        <translation>Catch 許容範囲オーバーレイ</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="2268"/>
+        <source>Catch Analysis…</source>
+        <translation>Catch 分析…</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="3237"/>
+        <location filename="../../src/app/MainWindow.cpp" line="3246"/>
+        <source>Catch Analysis</source>
+        <translation>Catch 分析</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="3242"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch 分析を計算中</translation>
+    </message>
 </context>
 <context>
     <name>MetaEditPanel</name>
@@ -4752,6 +4774,632 @@ Do you want to rename the imported file?</source>
         <location filename="../../src/merge/MergeAudio.cpp" line="67"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="28"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="29"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Cool+</source>
+        <translation>Cool+</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="30"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Good+</source>
+        <translation>Good+</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="38"/>
+        <source>Empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="46"/>
+        <source>%1 chart ms</source>
+        <translation>%1 譜面 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="47"/>
+        <source>%1 chart ms / %2 real ms</source>
+        <translation>%1 譜面 ms / %2 実時間 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="56"/>
+        <source>Shared position</source>
+        <translation>共通位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="57"/>
+        <source>PE switch</source>
+        <translation>PE 切り替え</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="58"/>
+        <source>Walk</source>
+        <translation>歩行</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="59"/>
+        <source>Keyboard Dash</source>
+        <translation>キーボード Dash</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="60"/>
+        <source>Hyper</source>
+        <translation>Hyper</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="63"/>
+        <source> · %1 slack</source>
+        <translation> · 余裕 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="65"/>
+        <source> · window upper bound %1</source>
+        <translation> · 判定窓の上限 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="67"/>
+        <source> · switch at (%1, %2%3 chart ms</source>
+        <translation> · 切り替え時刻 (%1, %2%3 譜面 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="71"/>
+        <source> · conservative</source>
+        <translation> · 保守的な推定</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="234"/>
+        <source>Unknown · invalid Catch Speed or CS</source>
+        <translation>不明 · Catch Speed または CS が無効です</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="236"/>
+        <source>Unknown · no valid BPM map</source>
+        <translation>不明 · 有効な BPM マップがありません</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="238"/>
+        <source>osu!catch reference · fixed judgement time</source>
+        <translation>osu!catch 参考モデル · 判定時刻固定</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="240"/>
+        <source>Malody PE · ideal touch</source>
+        <translation>Malody PE · 理想的なタッチ操作</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="241"/>
+        <source>Malody CTB · continuous movement</source>
+        <translation>Malody CTB · 連続移動</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="242"/>
+        <source>%1 · %2 target%3</source>
+        <translation>%1 · 目標判定 %2%3</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="243"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="146"/>
+        <source> · nonstandard CS</source>
+        <translation> · 標準範囲外の CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="253"/>
+        <source>Raw range %1 · width %2</source>
+        <translation>元の範囲 %1 · 幅 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="254"/>
+        <source>Joint first-contact range empty · other contact times unknown</source>
+        <translation>初回接触の共通範囲は空 · 他の接触時刻は不明</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="255"/>
+        <source>Joint first-contact range %1</source>
+        <translation>初回接触の共通範囲 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="260"/>
+        <source>Best %1 · Cool %2 · Good %3 (chart ms)</source>
+        <translation>Best %1 · Cool %2 · Good %3（譜面 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="263"/>
+        <source>Ordered CTB range · Best %1 · Cool+ %2 · Good+ %3</source>
+        <translation>順序制約付き CTB 範囲 · Best %1 · Cool+ %2 · Good+ %3</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="267"/>
+        <source>Real ms = chart ms / %1</source>
+        <translation>実時間 ms = 譜面 ms / %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="270"/>
+        <source>Joint first-contact ranges are conservative where Hyper state is unresolved</source>
+        <translation>Hyper 状態が未確定の場合、初回接触の共通範囲は保守的な推定です</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="272"/>
+        <source>Shared judgement step · %1 notes</source>
+        <translation>同時刻の判定 · %1 個のノート</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="274"/>
+        <source>Previous → Current · %1</source>
+        <translation>前のノート → 現在のノート · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="276"/>
+        <source>Current → Next · %1</source>
+        <translation>現在のノート → 次のノート · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="279"/>
+        <source>Hyper precomputed · ×%1 toward X %2</source>
+        <translation>事前計算 Hyper · ×%1、目標 X %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="280"/>
+        <source>Hyper toward X %1 · activation ×%2–%3 by catch position</source>
+        <translation>Hyper 目標 X %1 · 発動倍率はキャッチ位置に応じて ×%2–%3</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="328"/>
+        <source>%1 notes · %2 steps · %3 empty joint steps · %4 unknown transitions</source>
+        <translation>%1 ノート · %2 判定時刻 · 共通範囲が空の時刻 %3 · 不明な遷移 %4</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="330"/>
+        <source>Width %1 · playback ×%2 · %3 Hyper flags</source>
+        <translation>幅 %1 · 再生倍率 ×%2 · Hyper 判定 %3 個</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="333"/>
+        <source>Speed %1 · fall %2</source>
+        <translation>Speed %1 · 落下時間 %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="335"/>
+        <source>Nonstandard CS</source>
+        <translation>標準範囲外の CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="337"/>
+        <source>Walk %1 · keyboard Dash %2 logical units / real ms</source>
+        <translation>歩行 %1 · キーボード Dash %2 論理単位 / 実時間 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="339"/>
+        <source>Narrowest ordered CTB spans · %1 logical units · %2</source>
+        <translation>最小の順序制約付き CTB 範囲 · %1 論理単位 · %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="342"/>
+        <source>Some Hyper transitions have conservative bounds</source>
+        <translation>一部の Hyper 遷移には保守的な境界を使用</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="344"/>
+        <source>Minimum incoming slack · %1</source>
+        <translation>最小の入力側余裕 · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="354"/>
+        <source>CCE preview Rain · mixed model</source>
+        <translation>CCE プレビュー Rain · 混合モデル</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="356"/>
+        <source>%1 / %2 on the global path · %3%4</source>
+        <translation>全体経路で %1 / %2 個を取得 · %3%4</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="357"/>
+        <source>ordered schedule</source>
+        <translation>順序制約付き時刻</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="357"/>
+        <source>fixed steps</source>
+        <translation>固定判定時刻</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="358"/>
+        <source> · lower bound</source>
+        <translation> · 下限値</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="359"/>
+        <source>Reward maximum unknown · %1 preview rewards</source>
+        <translation>報酬の最大取得数は不明 · プレビュー報酬 %1 個</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="361"/>
+        <source>Maximum across contact schedules unknown</source>
+        <translation>接触時刻の組み合わせ全体での最大数は不明</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="23"/>
+        <source>Catch Analysis</source>
+        <translation>Catch 分析</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>Ruleset</source>
+        <translation>ルールセット</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>Malody</source>
+        <translation>Malody</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>osu!catch reference</source>
+        <translation>osu!catch 参考</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>Controls</source>
+        <translation>操作方法</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>CTB keyboard</source>
+        <translation>CTB キーボード操作</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>PE ideal touch</source>
+        <translation>PE 理想タッチ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="44"/>
+        <source>Judge / late cutoff</source>
+        <translation>Judge / 遅延判定の締切</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="45"/>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="46"/>
+        <source>Use custom Malody CS</source>
+        <translation>Malody のカスタム CS を使用</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="57"/>
+        <source>CS</source>
+        <translation>CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>osu! Mod</source>
+        <translation>osu! Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>+EZ</source>
+        <translation>+EZ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>+HR (CS only)</source>
+        <translation>+HR（CS のみ）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>Playback Mod</source>
+        <translation>再生 Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>+Dash (1.2×)</source>
+        <translation>+Dash（1.2 倍）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>+Rush (1.5×)</source>
+        <translation>+Rush（1.5 倍）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="62"/>
+        <source>Follow Meta (%1)</source>
+        <translation>Meta に従う（%1）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="65"/>
+        <source>Temporary Speed</source>
+        <translation>一時 Speed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Minimum grade</source>
+        <translation>最低判定ランク</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="67"/>
+        <source>Optimize CCE preview Rain rewards</source>
+        <translation>CCE プレビュー Rain 報酬を最適化</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="68"/>
+        <source>Mixed model with CCE preview drops and a fixed normal-note schedule. Show the route in Global scope.</source>
+        <translation>CCE のプレビュー報酬と通常ノートの固定判定時刻を使う混合モデルです。経路は範囲を「全体」にすると表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="70"/>
+        <source>Overlay scope</source>
+        <translation>オーバーレイ範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Local</source>
+        <translation>ローカル</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Selection</source>
+        <translation>選択範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Global</source>
+        <translation>全体</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Select notes on the canvas, or enter a beat range and click Select.</source>
+        <translation>キャンバスでノートを選択するか、拍範囲を入力して「選択」をクリックします。</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Show the tolerance overlay throughout the chart.</source>
+        <translation>譜面全体に許容範囲オーバーレイを表示します。</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Local shows selected steps and their neighbors, or eight beats on either side of the playhead.</source>
+        <translation>ローカルでは選択した判定時刻と前後の時刻を表示します。未選択の場合は再生位置の前後 8 拍を表示します。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="76"/>
+        <source>Overlay opacity</source>
+        <translation>オーバーレイの不透明度</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="77"/>
+        <source>Raw range</source>
+        <translation>元の範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Best / Cool / Good contact bands</source>
+        <translation>Best / Cool / Good の接触範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="79"/>
+        <source>Joint reachability and PE switch times</source>
+        <translation>共通到達範囲と PE の切り替え時刻</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="80"/>
+        <source>Continuous keyboard Dash envelope</source>
+        <translation>キーボード Dash の連続到達範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="81"/>
+        <source>Show analysis in Note Properties when overlay is off</source>
+        <translation>オーバーレイがオフのときノート情報に分析を表示</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="82"/>
+        <source>Hyperfruit Outline follows analysis</source>
+        <translation>Hyperfruit Outline を分析結果に連動</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="140"/>
+        <source>Enter a finite CS and a Speed with positive fall time.</source>
+        <translation>有限の CS と、落下時間が正になる Speed を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="143"/>
+        <source>Effective width %1 · playback ×%2</source>
+        <translation>有効幅 %1 · 再生倍率 ×%2</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="148"/>
+        <source> · fall %1 chart ms</source>
+        <translation> · 落下時間 %1 譜面 ms</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="77"/>
+        <source>Display preset</source>
+        <translation>表示プリセット</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Clean</source>
+        <translation>シンプル</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Graded</source>
+        <translation>ランク別</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Detailed</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="90"/>
+        <source>Raw judgement range and contact bands</source>
+        <translation>元の判定範囲と接触帯</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="91"/>
+        <source>Graded tolerance (CTB base Dash)</source>
+        <translation>ランク別許容範囲（CTB 基本 Dash）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="92"/>
+        <source>Effective tolerance</source>
+        <translation>実効許容範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="94"/>
+        <source>Bottleneck markers</source>
+        <translation>ボトルネックマーカー</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="95"/>
+        <source>Show bottlenecks only</source>
+        <translation>ボトルネックのみ表示</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="96"/>
+        <source>Operation slack labels</source>
+        <translation>操作余裕ラベル</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Selected transitions</source>
+        <translation>選択した遷移</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Visible at high zoom</source>
+        <translation>高倍率時に表示</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="101"/>
+        <source>Low slack (real ms)</source>
+        <translation>低い余裕の閾値（実時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="192"/>
+        <source>Raw per-note geometry before movement constraints</source>
+        <translation>移動制約適用前のノートごとの元形状</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="57"/>
+        <source>Ruleset and controls</source>
+        <translation>ルールセットと操作方式</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="60"/>
+        <source>Judgement parameters</source>
+        <translation>判定パラメーター</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="76"/>
+        <source>Speed and Mod</source>
+        <translation>速度と Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="85"/>
+        <source>Analysis range</source>
+        <translation>分析範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="95"/>
+        <source>Overlay display</source>
+        <translation>オーバーレイ表示</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="96"/>
+        <source>Visualization mode</source>
+        <translation>可視化モード</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>V1 · Judgement intervals</source>
+        <translation>V1・判定区間</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>V2 · AP operation envelope</source>
+        <translation>V2・AP 操作傾向の包絡（幾何推定）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="106"/>
+        <source>Raw judgement range</source>
+        <translation>元の判定範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="107"/>
+        <source>Raw grade contact bands</source>
+        <translation>判定ランクごとの元の接触帯</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="110"/>
+        <source>PE switch windows</source>
+        <translation>PE 切替ウィンドウ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="128"/>
+        <source>Smoothing</source>
+        <translation>平滑化</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="130"/>
+        <source>Maximum gap (chart ms)</source>
+        <translation>最大間隔（譜面時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="131"/>
+        <source>AP overlay opacity</source>
+        <translation>AP オーバーレイの不透明度</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="132"/>
+        <source>AP trend band</source>
+        <translation>AP 傾向帯（幾何推定）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="133"/>
+        <source>Best fixed-step anchors</source>
+        <translation>Best 固定判定ステップのアンカー（厳密な制約）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="134"/>
+        <source>Common Best position</source>
+        <translation>隣接する固定判定ステップで共通する Best 位置（厳密）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="135"/>
+        <source>Trend center</source>
+        <translation>傾向の幾何学的中心</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="136"/>
+        <source>AP bottlenecks and position switches</source>
+        <translation>AP のボトルネックと位置切替</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="137"/>
+        <source>PE switch windows and slack</source>
+        <translation>PE 切替ウィンドウと余裕時間</translation>
     </message>
 </context>
 <context>
@@ -8138,6 +8786,290 @@ Target: %4 %5</source>
         <source>The chart rejected this edit.</source>
         <translation>譜面がこの編集を拒否しました。</translation>
     </message>
+
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="175"/>
+        <source>Select a note to see its catch analysis.</source>
+        <translation>ノートを選択すると Catch 分析を表示します。</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="181"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch 分析を計算中</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="258"/>
+        <source>Catch analysis</source>
+        <translation>Catch 分析</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="323"/>
+        <source>Current configuration</source>
+        <translation>現在の設定</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="324"/>
+        <source>Model</source>
+        <translation>モデル</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="325"/>
+        <source>Playback</source>
+        <translation>再生倍率</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="327"/>
+        <source>Malody Speed</source>
+        <translation>Malody Speed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="328"/>
+        <source>Catcher width</source>
+        <translation>キャッチャー幅</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="333"/>
+        <source>Selection statistics</source>
+        <translation>選択範囲の統計</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="357"/>
+        <source>Normal notes</source>
+        <translation>通常ノート</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="358"/>
+        <source>Judgement steps</source>
+        <translation>判定時刻グループ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="359"/>
+        <source>Empty fixed-step ranges</source>
+        <translation>固定判定時刻の範囲が空</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="360"/>
+        <source>Unknown transitions</source>
+        <translation>不明な遷移</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="361"/>
+        <source>Hyper activations</source>
+        <translation>Hyper 発動数</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="362"/>
+        <source>Minimum incoming slack (real ms)</source>
+        <translation>最小の入力側余裕（実時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="375"/>
+        <source>Rain rewards</source>
+        <translation>Rain 報酬</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="376"/>
+        <source>Collected on modeled path</source>
+        <translation>モデル経路での取得数</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="377"/>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="385"/>
+        <source>Judgement ranges</source>
+        <translation>判定範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="386"/>
+        <source>Raw X</source>
+        <translation>元の X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="388"/>
+        <source>Ordered CTB X</source>
+        <translation>順序制約付き CTB X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="392"/>
+        <source>Joint fixed-step X</source>
+        <translation>固定判定時刻の共通 X 範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="392"/>
+        <source>Empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="394"/>
+        <source>Hyper state</source>
+        <translation>Hyper 状態</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="394"/>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Conservative</source>
+        <translation>保守的な推定</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="396"/>
+        <source>Notes at this step</source>
+        <translation>この判定時刻のノート</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="399"/>
+        <source>Hyper target X</source>
+        <translation>Hyper 目標 X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="403"/>
+        <source>Hyper multiplier</source>
+        <translation>Hyper 倍率</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Cool</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Good</source>
+        <translation>Good</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="417"/>
+        <source>Grades · window and duration (real ms)</source>
+        <translation>判定ランク · 判定窓と時間幅（実時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="425"/>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="428"/>
+        <source>Movement</source>
+        <translation>移動方法</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="430"/>
+        <source>Slack (real ms)</source>
+        <translation>操作余裕（実時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="433"/>
+        <source>Window upper bound (real ms)</source>
+        <translation>判定窓の上限（実時間 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Confidence</source>
+        <translation>確度</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="437"/>
+        <source>Previous → Current</source>
+        <translation>前のノート → 現在のノート</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="438"/>
+        <source>Current → Next</source>
+        <translation>現在のノート → 次のノート</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="442"/>
+        <source>Chart times</source>
+        <translation>譜面時刻</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="452"/>
+        <source>Absolute time (chart ms)</source>
+        <translation>絶対時刻（譜面 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="453"/>
+        <source>Note time</source>
+        <translation>ノート時刻</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="461"/>
+        <source>Previous PE switch</source>
+        <translation>前の PE 切り替え</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="462"/>
+        <source>Next PE switch</source>
+        <translation>次の PE 切り替え</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="464"/>
+        <source>Grades · window and duration (chart ms)</source>
+        <translation>判定ランク · 判定窓と時間幅（譜面 ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="327"/>
+        <source>Normal</source>
+        <translation>通常</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="337"/>
+        <source>Mod</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="342"/>
+        <source>Judge</source>
+        <translation>Judge</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="431"/>
+        <source>Best / AP</source>
+        <translation>Best / AP</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="433"/>
+        <source>Best fixed-step X</source>
+        <translation>Best 固定判定ステップ X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Step status</source>
+        <translation>判定ステップの状態</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="437"/>
+        <source>Local fixed-step range</source>
+        <translation>局所固定判定ステップ範囲（全ルートは未検証）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="442"/>
+        <source>Best ordered X (base Dash)</source>
+        <translation>Best 順序制約付き X（基準 Dash）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="476"/>
+        <source>Fixed-step position</source>
+        <translation>固定判定ステップの位置</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="476"/>
+        <source>Switch required</source>
+        <translation>位置変更が必要</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="482"/>
+        <source>Common Best X</source>
+        <translation>隣接判定ステップで共通する Best X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="483"/>
+        <source>Common Best width</source>
+        <translation>Best 共通範囲の幅</translation>
+    </message>
 </context>
 <context>
     <name>ChartMergeDialog</name>
@@ -8379,6 +9311,170 @@ Target: %4 %5</source>
         <location filename="../../src/controller/ChartController.cpp" line="915"/>
         <source>Replace BPM list</source>
         <translation>BPM リストを置換</translation>
+    </message>
+</context>
+<context>
+    <name>ChartToleranceOverlay</name>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp"/>
+        <source>No overlay layers enabled</source>
+        <translation>有効なオーバーレイ項目がありません</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp"/>
+        <source>Catch overlay</source>
+        <translation>Catch オーバーレイ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="73"/>
+        <source>Raw range</source>
+        <translation>元の範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="68"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="69"/>
+        <source>Cool</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="70"/>
+        <source>Good</source>
+        <translation>Good</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="76"/>
+        <source>First-contact range</source>
+        <translation>初回接触範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="77"/>
+        <source>Unresolved first contact</source>
+        <translation>初回接触は未確定</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="79"/>
+        <source>PE switch window</source>
+        <translation>PE 切り替え時間</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="81"/>
+        <source>CTB contact region</source>
+        <translation>CTB 接触領域</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="84"/>
+        <source>Dash envelope</source>
+        <translation>Dash 到達範囲</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="86"/>
+        <source>Rain rewards</source>
+        <translation>Rain 報酬</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="107"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch 分析を計算中</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="136"/>
+        <source>No complete fixed-step route</source>
+        <translation>固定判定時刻で完全な経路がありません</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="167"/>
+        <source>CTB contact region (base Dash)</source>
+        <translation>CTB 接触領域（基本 Dash）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="172"/>
+        <source>Cool+ only</source>
+        <translation>Cool+ のみ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="173"/>
+        <source>Good+ only (base Dash)</source>
+        <translation>Good+ のみ（基本 Dash）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="176"/>
+        <source>Raw range and contact bands</source>
+        <translation>元の範囲と接触帯</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="181"/>
+        <source>Tight or narrow</source>
+        <translation>余裕が少ない、または範囲が狭い</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="183"/>
+        <source>Hyper required</source>
+        <translation>Hyper 必須</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="184"/>
+        <source>Empty fixed step</source>
+        <translation>固定判定時刻の範囲が空</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="186"/>
+        <source>Insufficient movement</source>
+        <translation>移動能力が不足</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="190"/>
+        <source>Slack in real ms</source>
+        <translation>実時間の余裕（ms）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="457"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="171"/>
+        <source>V2 · PE AP trend</source>
+        <translation>V2・PE AP 傾向帯（幾何推定）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="173"/>
+        <source>Best fixed-step anchors</source>
+        <translation>Best 固定判定ステップのアンカー（厳密な制約）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="175"/>
+        <source>Common Best position</source>
+        <translation>隣接する固定判定ステップで共通する Best 位置（厳密）</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="177"/>
+        <source>Trend center</source>
+        <translation>傾向の幾何学的中心</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="180"/>
+        <source>Narrow or point overlap</source>
+        <translation>Best 固定判定ステップの重なりが狭い、または一点のみ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="181"/>
+        <source>Position switch required</source>
+        <translation>固定判定ステップで位置変更が必要</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="208"/>
+        <source>Raw grade contact bands</source>
+        <translation>判定ランクごとの元の接触帯</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="242"/>
+        <source>Tight switch</source>
+        <translation>切替余裕が少ない</translation>
     </message>
 </context>
 </TS>

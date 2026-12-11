@@ -1,6 +1,7 @@
 ﻿#include "ChartCanvas.h"
 #include "controller/ChartController.h"
 #include "ChartSpectrumOverlay.h"
+#include "ChartToleranceOverlay.h"
 #include "controller/SelectionController.h"
 #include "controller/PlaybackController.h"
 #include "render/NoteRenderer.h"
@@ -220,13 +221,19 @@ void ChartCanvas::paintEvent(QPaintEvent *event)
 
     
 
-    if (m_hyperfruitEnabled && !m_hyperCacheValid)
+    const bool liveTolerance = m_toleranceOverlay && !m_displayChart;
+    const bool editingPreview = m_isMovingSelection || m_rainTailDragIndex >= 0;
+    const bool simulatedHyper = liveTolerance && !editingPreview && m_toleranceOverlay->followsHyper();
+    if (m_hyperfruitEnabled && (!m_hyperCacheValid || m_hyperCacheUsesAnalysis != simulatedHyper))
     {
-        if (bpmList.isEmpty())
+        if (simulatedHyper)
+            m_cachedHyperSet = m_toleranceOverlay->hyperIndices();
+        else if (bpmList.isEmpty())
             m_cachedHyperSet.clear();
         else
             m_cachedHyperSet = m_hyperfruitDetector->detect(notes, bpmList, 0);
         m_noteRenderer->setHyperfruitIndices(m_cachedHyperSet);
+        m_hyperCacheUsesAnalysis = simulatedHyper;
         m_hyperCacheValid = true;
     }
     const qint64 cacheEndNs = paintMarkNs();
@@ -243,6 +250,11 @@ void ChartCanvas::paintEvent(QPaintEvent *event)
     QSet<int> selectedSet;
     if (m_selectionController)
         selectedSet = m_selectionController->selectedIndices();
+
+    const bool paintTolerance = liveTolerance && !editingPreview;
+    const QRectF toleranceField(lmargin, 0, availableWidth, canvasHeight);
+    if (paintTolerance)
+        m_toleranceOverlay->paint(painter, toleranceField, selectedSet, false);
 
     painter.setClipRect(rect());
 
@@ -377,6 +389,8 @@ void ChartCanvas::paintEvent(QPaintEvent *event)
     }
     if (m_rainTailDragIndex >= 0)
         renderNoteAtIndex(m_rainTailDragIndex, &m_rainTailDragPreview);
+    if (paintTolerance)
+        m_toleranceOverlay->paint(painter, toleranceField, selectedSet, true);
     const qint64 notesEndNs = paintMarkNs();
 
     if (!m_analysisNoteDraft.isEmpty())

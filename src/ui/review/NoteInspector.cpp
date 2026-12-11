@@ -1,18 +1,26 @@
 #include "NoteInspector.h"
+#include "analysis/catch/CatchAnalysisService.h"
+#include "ui/CustomWidgets/ChartCanvas/CatchOverlayGeometry.h"
+#include "ui/CustomWidgets/ChartCanvas/PeApGeometry.h"
 
 #include "controller/ChartController.h"
 #include "controller/SelectionController.h"
 #include "model/BeatPosition.h"
 #include "model/Chart.h"
 
+#include <QComboBox>
 #include <QEvent>
 #include <QFormLayout>
+#include <QGridLayout>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSet>
+#include <QSignalBlocker>
 #include <QStringList>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -85,6 +93,73 @@ QString pairValues(const QVector<QPair<Note, Note>> &pairs, bool before,
         values.append(valueForNote(before ? pair.first : pair.second));
     return values.join(QStringLiteral(", "));
 }
+using CatchAnalysis::Interval;
+
+QString rangeText(Interval range, double scale = 1, bool endpoints = false)
+{
+    if (range.empty())
+        return QStringLiteral("—");
+    if (range.lo == range.hi)
+        return QString::number(range.lo / scale, 'f', 1);
+    if (endpoints)
+        return QStringLiteral("%1%2, %3%4").arg(range.loOpen ? QLatin1Char('(') : QLatin1Char('['))
+            .arg(range.lo / scale, 0, 'f', 1).arg(range.hi / scale, 0, 'f', 1)
+            .arg(range.hiOpen ? QLatin1Char(')') : QLatin1Char(']'));
+    return QStringLiteral("%1–%2").arg(range.lo / scale, 0, 'f', 1).arg(range.hi / scale, 0, 'f', 1);
+}
+
+QLabel *wrappedLabel(const QString &text, QWidget *parent)
+{
+    auto *label = new QLabel(text, parent);
+    label->setTextFormat(Qt::PlainText);
+    // The sidebar determines the width, including for localized labels and disjoint intervals.
+    label->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    label->setWordWrap(true);
+    return label;
+}
+
+QGridLayout *analysisSection(QVBoxLayout *layout, const QString &title)
+{
+    auto *parent = layout->parentWidget();
+    auto *heading = wrappedLabel(title, parent);
+    QFont font = heading->font();
+    font.setBold(true);
+    heading->setFont(font);
+    layout->addWidget(heading);
+    auto *rows = new QGridLayout;
+    rows->setHorizontalSpacing(8);
+    rows->setVerticalSpacing(2);
+    rows->setColumnStretch(0, 4);
+    rows->setColumnStretch(1, 5);
+    layout->addLayout(rows);
+    return rows;
+}
+
+QLabel *analysisRow(QGridLayout *rows, QWidget *parent, const QString &key, const QString &value,
+                   const QColor &color = {})
+{
+    auto *label = wrappedLabel(key, parent);
+    auto *number = wrappedLabel(value, parent);
+    number->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    const int row = rows->rowCount();
+    if (color.isValid())
+    {
+        auto *keyWidget = new QWidget(parent);
+        auto *keyLayout = new QHBoxLayout(keyWidget);
+        keyLayout->setContentsMargins(0, 0, 0, 0);
+        keyLayout->setSpacing(4);
+        auto *swatch = new QWidget(keyWidget);
+        swatch->setFixedSize(7, 9);
+        swatch->setStyleSheet(QStringLiteral("background-color: %1; border-radius: 2px;").arg(color.name()));
+        keyLayout->addWidget(swatch);
+        keyLayout->addWidget(label, 1);
+        rows->addWidget(keyWidget, row, 0);
+    }
+    else
+        rows->addWidget(label, row, 0);
+    rows->addWidget(number, row, 1);
+    return number;
+}
 } // namespace
 
 NoteInspector::NoteInspector(ChartController *chartController, SelectionController *selectionController,
@@ -115,7 +190,351 @@ void NoteInspector::changeEvent(QEvent *event)
 {
     QGroupBox::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
+    {
         setTitle(tr("Note Properties"));
+        retranslateCatchScope();
+        refreshCatchAnalysis();
+    }
+}
+
+void NoteInspector::setCatchAnalysisService(CatchAnalysis::Service *service)
+{
+    m_catchService = service;
+    m_catchScopeRow = new QWidget(this);
+    auto *scopeLayout = new QHBoxLayout(m_catchScopeRow);
+    scopeLayout->setContentsMargins(0, 0, 0, 0);
+    m_catchScopeLabel = new QLabel(m_catchScopeRow);
+    m_catchScope = new QComboBox(m_catchScopeRow);
+    m_catchScope->setObjectName(QStringLiteral("catchOverlayScope"));
+    m_catchScopeLabel->setBuddy(m_catchScope);
+    scopeLayout->addWidget(m_catchScopeLabel);
+    scopeLayout->addWidget(m_catchScope, 1);
+    layout()->addWidget(m_catchScopeRow);
+    retranslateCatchScope();
+    connect(m_catchScope, &QComboBox::currentIndexChanged, this, [this](int index) {
+        if (!m_catchService || index < 0)
+            return;
+        auto display = m_catchService->display();
+        display.scope = static_cast<CatchAnalysis::Scope>(index);
+        m_catchService->setOptions(m_catchService->config(), display);
+    });
+
+    m_catchAnalysis = new QLabel(this);
+    m_catchAnalysis->setObjectName(QStringLiteral("catchAnalysisNoteSummary"));
+    m_catchAnalysis->setTextFormat(Qt::PlainText);
+    m_catchAnalysis->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    m_catchAnalysis->setWordWrap(true);
+    layout()->addWidget(m_catchAnalysis);
+
+    m_catchToggle = new QToolButton(this);
+    m_catchToggle->setObjectName(QStringLiteral("catchAnalysisToggle"));
+    m_catchToggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    m_catchToggle->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
+    m_catchToggle->setCheckable(true);
+    m_catchToggle->setChecked(true);
+    m_catchToggle->setArrowType(Qt::DownArrow);
+    layout()->addWidget(m_catchToggle);
+    m_catchDetails = new QWidget(this);
+    m_catchDetails->setObjectName(QStringLiteral("catchAnalysisDetails"));
+    auto detailsPolicy = QSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    detailsPolicy.setHeightForWidth(true);
+    m_catchDetails->setSizePolicy(detailsPolicy);
+    m_catchRows = new QVBoxLayout(m_catchDetails);
+    m_catchRows->setContentsMargins(0, 0, 0, 0);
+    layout()->addWidget(m_catchDetails);
+    connect(m_catchToggle, &QToolButton::toggled, this, [this](bool expanded) {
+        m_catchToggle->setArrowType(expanded ? Qt::DownArrow : Qt::RightArrow);
+        refreshCatchAnalysis();
+    });
+    retranslateCatchScope();
+    connect(service, &CatchAnalysis::Service::changed, this, &NoteInspector::refreshCatchAnalysis);
+    refreshCatchAnalysis();
+}
+
+void NoteInspector::retranslateCatchScope()
+{
+    if (!m_catchScope)
+        return;
+    const QSignalBlocker block(m_catchScope);
+    m_catchScopeLabel->setText(QObject::tr("Overlay scope"));
+    m_catchScope->clear();
+    m_catchScope->addItems(CatchAnalysis::scopeLabels());
+    if (m_catchToggle)
+        m_catchToggle->setText(tr("Catch analysis"));
+}
+
+void NoteInspector::showEvent(QShowEvent *event)
+{
+    QGroupBox::showEvent(event);
+    refreshCatchAnalysis();
+}
+
+void NoteInspector::hideEvent(QHideEvent *event)
+{
+    QGroupBox::hideEvent(event);
+    if (m_catchService)
+        m_catchService->setConsumer(CatchAnalysis::Service::Consumer::Inspector, false);
+}
+
+void NoteInspector::refreshCatchAnalysis()
+{
+    if (!m_catchService)
+        return;
+    const auto selected = m_selectionController ? m_selectionController->selectedIndices() : QSet<int>{};
+    const auto &display = m_catchService->display();
+    const bool liveChart = !comparisonMode() && !m_displayNotes;
+    const bool analyzeSelection = liveChart && (display.overlay || display.inspector) && !selected.isEmpty();
+    m_catchService->setConsumer(CatchAnalysis::Service::Consumer::Inspector, analyzeSelection && isVisible());
+
+    const bool showOverlayHelp = liveChart && display.overlay;
+    m_catchScopeRow->setVisible(showOverlayHelp);
+    if (showOverlayHelp)
+    {
+        const QSignalBlocker block(m_catchScope);
+        m_catchScope->setCurrentIndex(int(display.scope));
+        m_catchScope->setToolTip(CatchAnalysis::scopeHelp(display.scope));
+    }
+    const auto result = analyzeSelection ? m_catchService->result() : CatchAnalysis::ResultPtr{};
+    const bool available = result && result->params.valid && result->timingValid;
+    m_catchToggle->setVisible(available);
+    const bool expanded = available && m_catchToggle->isChecked();
+    m_catchDetails->setVisible(expanded);
+    m_catchAnalysis->setVisible(!available && (analyzeSelection || showOverlayHelp));
+    if (expanded)
+        showCatchDetails(*result, selected, m_catchService->config().playbackRate());
+    else if (analyzeSelection && !available)
+        m_catchAnalysis->setText(result ? CatchAnalysis::statusText(*result) : tr("Catch analysis pending"));
+    else if (showOverlayHelp)
+        m_catchAnalysis->setText(display.scope == CatchAnalysis::Scope::Selection
+            ? CatchAnalysis::scopeHelp(display.scope) : tr("Select a note to see its catch analysis."));
+}
+
+void NoteInspector::showCatchDetails(const CatchAnalysis::Result &result, const QSet<int> &selection, double rate)
+{
+    using namespace CatchAnalysis;
+    // Replace the one content widget so sections, rows and their layouts are released together.
+    delete m_catchDetails->findChild<QWidget *>(QStringLiteral("catchAnalysisContent"), Qt::FindDirectChildrenOnly);
+    auto *content = new QWidget(m_catchDetails);
+    content->setObjectName(QStringLiteral("catchAnalysisContent"));
+    auto *sections = new QVBoxLayout(content);
+    sections->setContentsMargins(0, 0, 0, 0);
+    m_catchRows->addWidget(content);
+
+    const auto row = [content](QGridLayout *layout, const QString &key, const QString &value) {
+        return analysisRow(layout, content, key, value);
+    };
+    const bool malody = result.config.ruleset == Ruleset::Malody;
+    auto *configuration = analysisSection(sections, tr("Current configuration"));
+    row(configuration, tr("Model"), statusText(result));
+    const auto &config = m_catchService->config();
+    QString mod = tr("Normal");
+    if (malody && config.malodyMod == MalodyMod::PlusDash)
+        mod = QStringLiteral("+Dash");
+    else if (malody && config.malodyMod == MalodyMod::PlusRush)
+        mod = QStringLiteral("+Rush");
+    else if (!malody && config.osuMod == OsuMod::Easy)
+        mod = QStringLiteral("+EZ");
+    else if (!malody && config.osuMod == OsuMod::HardRockCs)
+        mod = QObject::tr("+HR (CS only)");
+    row(configuration, tr("Playback"), QStringLiteral("×%1").arg(rate));
+    row(configuration, tr("Mod"), mod);
+    if (malody)
+    {
+        row(configuration, tr("Malody Speed"), QString::number(result.params.speed));
+        const QString judge = QString(QChar(QLatin1Char('A').unicode() + int(config.judge)));
+        row(configuration, tr("Judge"), config.pro ? judge + QStringLiteral(" · Pro") : judge);
+    }
+    row(configuration, tr("Catcher width"), QString::number(result.params.width, 'f', 1));
+
+    const int index = *selection.cbegin();
+    if (selection.size() != 1 || index < 0 || index >= result.byIndex.size() || result.byIndex[index].group < 0)
+    {
+        auto *stats = analysisSection(sections, tr("Selection statistics"));
+        QSet<int> steps;
+        int notes = 0, hyper = 0, empty = 0, unknown = 0, rewards = 0, collected = 0;
+        std::optional<double> minimumSlack;
+        for (int selected : selection)
+        {
+            if (selected < 0 || selected >= result.byIndex.size())
+                continue;
+            const auto &note = result.byIndex[selected];
+            if (note.group < 0)
+                continue;
+            ++notes;
+            hyper += note.hyper.enabled();
+            steps.insert(note.group);
+        }
+        for (int step : steps)
+        {
+            const auto &group = result.groups[step];
+            const auto &edge = group.incoming;
+            empty += group.joint.isEmpty();
+            unknown += step > 0 && (edge.movement == Movement::Unknown || edge.conservative);
+            if (edge.slackMs && !edge.conservative && edge.movement != Movement::SharedStep)
+                minimumSlack = std::min(minimumSlack.value_or(*edge.slackMs), *edge.slackMs);
+        }
+        row(stats, tr("Normal notes"), QString::number(notes))->setObjectName(QStringLiteral("catchSelectionCount"));
+        row(stats, tr("Judgement steps"), QString::number(steps.size()));
+        row(stats, tr("Empty fixed-step ranges"), QString::number(empty));
+        row(stats, tr("Unknown transitions"), QString::number(unknown));
+        row(stats, tr("Hyper activations"), QString::number(hyper));
+        row(stats, tr("Minimum incoming slack (real ms)"),
+            minimumSlack ? QString::number(*minimumSlack / rate, 'f', 1) : QStringLiteral("—"));
+        if (result.config.rain)
+        {
+            for (const auto &reward : result.rewards)
+            {
+                if (!selection.contains(reward.rainIndex))
+                    continue;
+                ++rewards;
+                collected += reward.collected;
+            }
+            if (rewards)
+            {
+                row(stats, tr("Rain rewards"), QString::number(rewards));
+                row(stats, tr("Collected on modeled path"), result.rainSolved
+                    ? QString::number(collected) : tr("Unknown"));
+            }
+        }
+        content->show();
+        return;
+    }
+
+    const auto &note = result.byIndex[index];
+    const auto &group = result.groups[note.group];
+    const bool pe = malody && result.config.control == Control::Pe;
+    const auto formatPositions = [](const QVector<Interval> &positions) {
+        QStringList ranges;
+        for (const Interval interval : positions)
+            ranges.append(rangeText(interval));
+        return ranges.isEmpty() ? QStringLiteral("—") : ranges.join(QStringLiteral(" ∪ "));
+    };
+    auto *ranges = analysisSection(sections, tr("Judgement ranges"));
+    row(ranges, tr("Raw X"), rangeText(note.raw));
+    if (malody && result.config.control == Control::Ctb)
+        row(ranges, tr("Ordered CTB X"), rangeText(group.graded[static_cast<int>(result.config.target)].positions));
+    QStringList joint;
+    for (const Interval interval : group.joint)
+        joint.append(rangeText(interval));
+    row(ranges, tr("Joint fixed-step X"), joint.isEmpty() ? tr("Empty") : joint.join(QStringLiteral(" ∪ ")));
+    if (group.hyperAmbiguous)
+        row(ranges, tr("Hyper state"), tr("Conservative"));
+    if (group.noteIndices.size() > 1)
+        row(ranges, tr("Notes at this step"), QString::number(group.noteIndices.size()));
+    if (note.hyper.enabled() && !note.raw.empty())
+    {
+        row(ranges, tr("Hyper target X"), QString::number(note.hyper.targetX, 'f', 1));
+        const Interval multiplier = malody ? Interval{note.hyper.multiplier, note.hyper.multiplier}
+            : Interval{note.hyper.multiplierAt(std::clamp(note.hyper.targetX, note.raw.lo, note.raw.hi)),
+                       std::max(note.hyper.multiplierAt(note.raw.lo), note.hyper.multiplierAt(note.raw.hi))};
+        row(ranges, tr("Hyper multiplier"), QStringLiteral("×%1").arg(rangeText(multiplier)));
+    }
+
+    if (pe)
+    {
+        auto *ap = analysisSection(sections, tr("Best / AP"));
+        const auto fixed = PeApGeometry::anchor(group);
+        row(ap, tr("Best fixed-step X"), formatPositions(fixed.positions));
+        if (fixed.state != PeApGeometry::StepState::Available)
+            row(ap, tr("Step status"), fixed.state == PeApGeometry::StepState::Empty ? tr("Empty") : tr("Unknown"));
+        else if (group.joint.isEmpty())
+            row(ap, tr("Step status"), tr("Local fixed-step range"));
+    }
+    else if (malody)
+    {
+        auto *ap = analysisSection(sections, tr("Best / AP"));
+        row(ap, tr("Best ordered X (base Dash)"), rangeText(group.graded.front().positions));
+    }
+
+    const std::array<QString, 3> gradeNames{tr("Best"), tr("Cool"), tr("Good")};
+    const auto addBands = [&](QGridLayout *rows, QWidget *parent, double scale) {
+        for (int grade = 0; grade < 3; ++grade)
+        {
+            auto band = result.params.bands[grade];
+            if (grade > 0)
+                band.loOpen = true;
+            const QString value = band.empty() ? QStringLiteral("—")
+                : QStringLiteral("%1 · %2").arg(rangeText(band, scale, true)).arg(band.width() / scale, 0, 'f', 1);
+            analysisRow(rows, parent, gradeNames[grade], value, CatchOverlayGeometry::gradeColor(grade));
+        }
+    };
+    if (malody)
+        addBands(analysisSection(sections, tr("Grades · window and duration (real ms)")), content, rate);
+
+    const Transition *previous = note.group > 0 ? &group.incoming : nullptr;
+    const Transition *next = note.group + 1 < result.groups.size() ? &result.groups[note.group + 1].incoming : nullptr;
+    const auto addTransition = [&](const QString &title, const Transition *edge, int adjacentGroup) {
+        auto *rows = analysisSection(sections, title);
+        if (!edge)
+        {
+            row(rows, tr("Movement"), QStringLiteral("—"));
+            return;
+        }
+        row(rows, tr("Movement"), movementText(edge->movement));
+        if (pe)
+        {
+            const auto here = PeApGeometry::anchor(group);
+            const auto adjacent = PeApGeometry::anchor(result.groups[adjacentGroup]);
+            if (here.state == PeApGeometry::StepState::Available && adjacent.state == PeApGeometry::StepState::Available)
+            {
+                const auto common = PeApGeometry::commonPositions(here, adjacent);
+                if (common.isEmpty())
+                    row(rows, tr("Fixed-step position"), tr("Switch required"));
+                else
+                {
+                    double width = 0;
+                    for (const Interval interval : common)
+                        width += interval.width();
+                    row(rows, tr("Common Best X"), formatPositions(common));
+                    row(rows, tr("Common Best width"), QString::number(width, 'f', 1));
+                }
+            }
+        }
+        if (edge->slackMs && !edge->conservative && edge->movement != Movement::SharedStep)
+            row(rows, tr("Slack (real ms)"), QString::number(*edge->slackMs / rate, 'f', 1))
+                ->setObjectName(QStringLiteral("catchOperationSlack"));
+        else if (edge->windowUpperSlackMs && edge->movement != Movement::SharedStep)
+            row(rows, tr("Window upper bound (real ms)"), QString::number(*edge->windowUpperSlackMs / rate, 'f', 1));
+        if (edge->conservative)
+            row(rows, tr("Confidence"), tr("Conservative"));
+    };
+    addTransition(tr("Previous → Current"), previous, note.group - 1);
+    addTransition(tr("Current → Next"), next, note.group + 1);
+
+    auto *toggle = new QToolButton(content);
+    toggle->setObjectName(QStringLiteral("catchAnalysisTimingToggle"));
+    toggle->setText(tr("Chart times"));
+    toggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    toggle->setCheckable(true);
+    toggle->setChecked(m_catchTimingExpanded);
+    toggle->setArrowType(m_catchTimingExpanded ? Qt::DownArrow : Qt::RightArrow);
+    sections->addWidget(toggle);
+    auto *timing = new QWidget(content);
+    timing->setObjectName(QStringLiteral("catchAnalysisTimingDetails"));
+    auto *timingSections = new QVBoxLayout(timing);
+    timingSections->setContentsMargins(0, 0, 0, 0);
+    auto *absolute = analysisSection(timingSections, tr("Absolute time (chart ms)"));
+    analysisRow(absolute, timing, tr("Note time"), QString::number(note.noteMs, 'f', 1));
+    const auto addSwitch = [&](const QString &title, const Transition *edge) {
+        if (!edge || edge->peSwitchMs.empty())
+            return;
+        Interval interval = edge->peSwitchMs;
+        interval.loOpen = true;
+        interval.hiOpen = edge->peSwitchEndOpen;
+        analysisRow(absolute, timing, title, rangeText(interval, 1, true));
+    };
+    addSwitch(tr("Previous PE switch"), previous);
+    addSwitch(tr("Next PE switch"), next);
+    if (malody && rate != 1)
+        addBands(analysisSection(timingSections, tr("Grades · window and duration (chart ms)")), timing, 1);
+    sections->addWidget(timing);
+    timing->setVisible(m_catchTimingExpanded);
+    connect(toggle, &QToolButton::toggled, timing, [this, toggle, timing](bool expanded) {
+        m_catchTimingExpanded = expanded;
+        toggle->setArrowType(expanded ? Qt::DownArrow : Qt::RightArrow);
+        timing->setVisible(expanded);
+    });
+    content->show();
 }
 
 void NoteInspector::buildUi()
@@ -256,6 +675,7 @@ void NoteInspector::refresh()
         return;
     m_refreshing = true;
     m_statusLabel->clear();
+    refreshCatchAnalysis();
 
     if (comparisonMode())
     {

@@ -123,6 +123,13 @@ int DetailedStatsDialog::addSection(const QString &title)
     return m_extraSections.size() - 1;
 }
 
+void DetailedStatsDialog::setSectionTitle(int sectionIndex, const QString &title)
+{
+    if (sectionIndex < 0 || sectionIndex >= m_extraSections.size())
+        return;
+    m_extraSections[sectionIndex].group->setTitle(title);
+}
+
 void DetailedStatsDialog::setSectionContent(int sectionIndex, QWidget *content)
 {
     if (sectionIndex < 0 || sectionIndex >= m_extraSections.size() || !content)

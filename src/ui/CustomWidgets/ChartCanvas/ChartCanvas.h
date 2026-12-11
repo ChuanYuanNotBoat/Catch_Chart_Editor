@@ -25,6 +25,9 @@ class GridRenderer;
 class HyperfruitDetector;
 class BackgroundRenderer;
 class ChartSpectrumOverlay;
+class ChartToleranceOverlay;
+class QLabel;
+namespace CatchAnalysis { class Service; }
 class Skin;
 class PlaybackController;
 class NoteSoundPlayer;
@@ -93,6 +96,7 @@ public:
     double timeScale() const { return m_timeScale; }
     void refreshBackground();
     void setSpectrumOverlayEnabled(bool enabled);
+    void setCatchAnalysisService(CatchAnalysis::Service *service, QLabel *legend = nullptr);
     bool spectrumOverlayEnabled() const { return m_spectrumOverlay != nullptr; }
     int mirrorAxisX() const { return m_mirrorAxisX; }
     bool isMirrorGuideVisible() const { return m_mirrorGuideVisible; }
@@ -195,6 +199,7 @@ private:
     std::unique_ptr<Chart> m_displayChart;
     QHash<QString, qreal> m_layerOpacity;
     ChartSpectrumOverlay *m_spectrumOverlay = nullptr;
+    ChartToleranceOverlay *m_toleranceOverlay = nullptr;
     static constexpr int kLaneWidth = 512;
     static constexpr int kScrollSignalIntervalMs = 33;
     static constexpr double kWheelScrollBeatStepRatio = 0.1;
@@ -497,6 +502,7 @@ private:
 
     QSet<int> m_cachedHyperSet;
     bool m_hyperCacheValid;
+    bool m_hyperCacheUsesAnalysis = false;
 
     QPixmap m_backgroundCache;
     bool m_backgroundCacheDirty;

@@ -3,14 +3,19 @@
 #include "model/Note.h"
 
 #include <QPair>
+#include <QPointer>
 #include <QGroupBox>
 #include <QVector>
 
+class QComboBox;
 class QLabel;
 class QLineEdit;
 class QPushButton;
+class QToolButton;
+class QVBoxLayout;
 class ChartController;
 class SelectionController;
+namespace CatchAnalysis { class Service; struct Result; }
 
 namespace CceReviewUi
 {
@@ -27,9 +32,12 @@ public:
     void setReadOnly(bool readOnly);
     void setDisplayNotes(const QVector<Note> *notes);
     bool isReadOnly() const;
+    void setCatchAnalysisService(CatchAnalysis::Service *service);
 
 protected:
     void changeEvent(QEvent *event) override;
+    void showEvent(QShowEvent *event) override;
+    void hideEvent(QHideEvent *event) override;
 
 private slots:
     void refresh();
@@ -54,6 +62,9 @@ private:
     };
 
     void buildUi();
+    void refreshCatchAnalysis();
+    void showCatchDetails(const CatchAnalysis::Result &result, const QSet<int> &selection, double rate);
+    void retranslateCatchScope();
     void updateEditor(Field field, const QVector<Note> &notes, bool supported);
     QString valueFor(Field field, const Note &note) const;
     QString commonValue(Field field, const QVector<Note> &notes) const;
@@ -71,6 +82,15 @@ private:
     bool m_localReadOnly = false;
     bool m_refreshing = false;
 
+    QPointer<CatchAnalysis::Service> m_catchService;
+    QWidget *m_catchScopeRow = nullptr;
+    QLabel *m_catchScopeLabel = nullptr;
+    QComboBox *m_catchScope = nullptr;
+    QLabel *m_catchAnalysis = nullptr;
+    QToolButton *m_catchToggle = nullptr;
+    QWidget *m_catchDetails = nullptr;
+    QVBoxLayout *m_catchRows = nullptr;
+    bool m_catchTimingExpanded = false;
     QLabel *m_typeValue = nullptr;
     QLabel *m_statusLabel = nullptr;
     QPushButton *m_applyButton = nullptr;

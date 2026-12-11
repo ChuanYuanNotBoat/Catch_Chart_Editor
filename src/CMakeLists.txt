@@ -52,6 +52,15 @@ set(SOURCES
     file/ProjectIO.cpp
     file/PluginLoader.cpp
     file/ChartFileSystem.cpp
+    analysis/catch/CatchAnalysis.cpp
+    analysis/catch/CatchAnalysisService.cpp
+    analysis/catch/RainPath.cpp
+    analysis/catch/MalodyMotion.cpp
+    analysis/catch/OrderedContacts.cpp
+    ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp
+    ui/CustomWidgets/ChartCanvas/CatchOverlayGeometry.cpp
+    ui/CustomWidgets/ChartCanvas/PeApGeometry.cpp
+    ui/dialogs/CatchAnalysisDialog.cpp
     analysis/TransientAnalysis.cpp
     analysis/TransientNoteDraft.cpp
     analysis/TimingMeasurement.cpp

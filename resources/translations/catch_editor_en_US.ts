@@ -3543,6 +3543,28 @@ Open the **History** tab for collapsible long update notes.</translation>
         <source>Review</source>
         <translation>Review</translation>
     </message>
+
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="2193"/>
+        <source>Catch Tolerance Overlay</source>
+        <translation>Catch Tolerance Overlay</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="2268"/>
+        <source>Catch Analysis…</source>
+        <translation>Catch Analysis…</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="3237"/>
+        <location filename="../../src/app/MainWindow.cpp" line="3246"/>
+        <source>Catch Analysis</source>
+        <translation>Catch Analysis</translation>
+    </message>
+    <message>
+        <location filename="../../src/app/MainWindow.cpp" line="3242"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch analysis pending</translation>
+    </message>
 </context>
 <context>
     <name>MetaEditPanel</name>
@@ -4723,6 +4745,632 @@ Do you want to rename the imported file?</translation>
         <location filename="../../src/merge/MergeAudio.cpp" line="67"/>
         <source>%1: %2</source>
         <translation>%1: %2</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="28"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="29"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Cool+</source>
+        <translation>Cool+</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="30"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Good+</source>
+        <translation>Good+</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="38"/>
+        <source>Empty</source>
+        <translation>Empty</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="46"/>
+        <source>%1 chart ms</source>
+        <translation>%1 chart ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="47"/>
+        <source>%1 chart ms / %2 real ms</source>
+        <translation>%1 chart ms / %2 real ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="56"/>
+        <source>Shared position</source>
+        <translation>Shared position</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="57"/>
+        <source>PE switch</source>
+        <translation>PE switch</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="58"/>
+        <source>Walk</source>
+        <translation>Walk</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="59"/>
+        <source>Keyboard Dash</source>
+        <translation>Keyboard Dash</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="60"/>
+        <source>Hyper</source>
+        <translation>Hyper</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="63"/>
+        <source> · %1 slack</source>
+        <translation> · %1 slack</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="65"/>
+        <source> · window upper bound %1</source>
+        <translation> · window upper bound %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="67"/>
+        <source> · switch at (%1, %2%3 chart ms</source>
+        <translation> · switch at (%1, %2%3 chart ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="71"/>
+        <source> · conservative</source>
+        <translation> · conservative</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="234"/>
+        <source>Unknown · invalid Catch Speed or CS</source>
+        <translation>Unknown · invalid Catch Speed or CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="236"/>
+        <source>Unknown · no valid BPM map</source>
+        <translation>Unknown · no valid BPM map</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="238"/>
+        <source>osu!catch reference · fixed judgement time</source>
+        <translation>osu!catch reference · fixed judgement time</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="240"/>
+        <source>Malody PE · ideal touch</source>
+        <translation>Malody PE · ideal touch</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="241"/>
+        <source>Malody CTB · continuous movement</source>
+        <translation>Malody CTB · continuous movement</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="242"/>
+        <source>%1 · %2 target%3</source>
+        <translation>%1 · %2 target%3</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="243"/>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="146"/>
+        <source> · nonstandard CS</source>
+        <translation> · nonstandard CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="253"/>
+        <source>Raw range %1 · width %2</source>
+        <translation>Raw range %1 · width %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="254"/>
+        <source>Joint first-contact range empty · other contact times unknown</source>
+        <translation>Joint first-contact range empty · other contact times unknown</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="255"/>
+        <source>Joint first-contact range %1</source>
+        <translation>Joint first-contact range %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="260"/>
+        <source>Best %1 · Cool %2 · Good %3 (chart ms)</source>
+        <translation>Best %1 · Cool %2 · Good %3 (chart ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="263"/>
+        <source>Ordered CTB range · Best %1 · Cool+ %2 · Good+ %3</source>
+        <translation>Ordered CTB range · Best %1 · Cool+ %2 · Good+ %3</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="267"/>
+        <source>Real ms = chart ms / %1</source>
+        <translation>Real ms = chart ms / %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="270"/>
+        <source>Joint first-contact ranges are conservative where Hyper state is unresolved</source>
+        <translation>Joint first-contact ranges are conservative where Hyper state is unresolved</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="272"/>
+        <source>Shared judgement step · %1 notes</source>
+        <translation>Shared judgement step · %1 notes</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="274"/>
+        <source>Previous → Current · %1</source>
+        <translation>Previous → Current · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="276"/>
+        <source>Current → Next · %1</source>
+        <translation>Current → Next · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="279"/>
+        <source>Hyper precomputed · ×%1 toward X %2</source>
+        <translation>Hyper precomputed · ×%1 toward X %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="280"/>
+        <source>Hyper toward X %1 · activation ×%2–%3 by catch position</source>
+        <translation>Hyper toward X %1 · activation ×%2–%3 by catch position</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="328"/>
+        <source>%1 notes · %2 steps · %3 empty joint steps · %4 unknown transitions</source>
+        <translation>%1 notes · %2 steps · %3 empty joint steps · %4 unknown transitions</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="330"/>
+        <source>Width %1 · playback ×%2 · %3 Hyper flags</source>
+        <translation>Width %1 · playback ×%2 · %3 Hyper flags</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="333"/>
+        <source>Speed %1 · fall %2</source>
+        <translation>Speed %1 · fall %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="335"/>
+        <source>Nonstandard CS</source>
+        <translation>Nonstandard CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="337"/>
+        <source>Walk %1 · keyboard Dash %2 logical units / real ms</source>
+        <translation>Walk %1 · keyboard Dash %2 logical units / real ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="339"/>
+        <source>Narrowest ordered CTB spans · %1 logical units · %2</source>
+        <translation>Narrowest ordered CTB spans · %1 logical units · %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="342"/>
+        <source>Some Hyper transitions have conservative bounds</source>
+        <translation>Some Hyper transitions have conservative bounds</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="344"/>
+        <source>Minimum incoming slack · %1</source>
+        <translation>Minimum incoming slack · %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="354"/>
+        <source>CCE preview Rain · mixed model</source>
+        <translation>CCE preview Rain · mixed model</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="356"/>
+        <source>%1 / %2 on the global path · %3%4</source>
+        <translation>%1 / %2 on the global path · %3%4</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="357"/>
+        <source>ordered schedule</source>
+        <translation>ordered schedule</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="357"/>
+        <source>fixed steps</source>
+        <translation>fixed steps</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="358"/>
+        <source> · lower bound</source>
+        <translation> · lower bound</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="359"/>
+        <source>Reward maximum unknown · %1 preview rewards</source>
+        <translation>Reward maximum unknown · %1 preview rewards</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp" line="361"/>
+        <source>Maximum across contact schedules unknown</source>
+        <translation>Maximum across contact schedules unknown</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="23"/>
+        <source>Catch Analysis</source>
+        <translation>Catch Analysis</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>Ruleset</source>
+        <translation>Ruleset</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>Malody</source>
+        <translation>Malody</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="42"/>
+        <source>osu!catch reference</source>
+        <translation>osu!catch reference</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>Controls</source>
+        <translation>Controls</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>CTB keyboard</source>
+        <translation>CTB keyboard</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="43"/>
+        <source>PE ideal touch</source>
+        <translation>PE ideal touch</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="44"/>
+        <source>Judge / late cutoff</source>
+        <translation>Judge / late cutoff</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="45"/>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="46"/>
+        <source>Use custom Malody CS</source>
+        <translation>Use custom Malody CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="57"/>
+        <source>CS</source>
+        <translation>CS</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>osu! Mod</source>
+        <translation>osu! Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>+EZ</source>
+        <translation>+EZ</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="58"/>
+        <source>+HR (CS only)</source>
+        <translation>+HR (CS only)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>Playback Mod</source>
+        <translation>Playback Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>+Dash (1.2×)</source>
+        <translation>+Dash (1.2×)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="59"/>
+        <source>+Rush (1.5×)</source>
+        <translation>+Rush (1.5×)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="62"/>
+        <source>Follow Meta (%1)</source>
+        <translation>Follow Meta (%1)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="65"/>
+        <source>Temporary Speed</source>
+        <translation>Temporary Speed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="66"/>
+        <source>Minimum grade</source>
+        <translation>Minimum grade</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="67"/>
+        <source>Optimize CCE preview Rain rewards</source>
+        <translation>Optimize CCE preview Rain rewards</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="68"/>
+        <source>Mixed model with CCE preview drops and a fixed normal-note schedule. Show the route in Global scope.</source>
+        <translation>Mixed model with CCE preview drops and a fixed normal-note schedule. Show the route in Global scope.</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="70"/>
+        <source>Overlay scope</source>
+        <translation>Overlay scope</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Local</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Selection</source>
+        <translation>Selection</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="71"/>
+        <source>Global</source>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Select notes on the canvas, or enter a beat range and click Select.</source>
+        <translation>Select notes on the canvas, or enter a beat range and click Select.</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Show the tolerance overlay throughout the chart.</source>
+        <translation>Show the tolerance overlay throughout the chart.</translation>
+    </message>
+    <message>
+        <location filename="../../src/analysis/catch/CatchAnalysisService.cpp"/>
+        <source>Local shows selected steps and their neighbors, or eight beats on either side of the playhead.</source>
+        <translation>Local shows selected steps and their neighbors, or eight beats on either side of the playhead.</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="76"/>
+        <source>Overlay opacity</source>
+        <translation>Overlay opacity</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="77"/>
+        <source>Raw range</source>
+        <translation>Raw range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Best / Cool / Good contact bands</source>
+        <translation>Best / Cool / Good contact bands</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="79"/>
+        <source>Joint reachability and PE switch times</source>
+        <translation>Joint reachability and PE switch times</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="80"/>
+        <source>Continuous keyboard Dash envelope</source>
+        <translation>Continuous keyboard Dash envelope</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="81"/>
+        <source>Show analysis in Note Properties when overlay is off</source>
+        <translation>Show analysis in Note Properties when overlay is off</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="82"/>
+        <source>Hyperfruit Outline follows analysis</source>
+        <translation>Hyperfruit Outline follows analysis</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="140"/>
+        <source>Enter a finite CS and a Speed with positive fall time.</source>
+        <translation>Enter a finite CS and a Speed with positive fall time.</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="143"/>
+        <source>Effective width %1 · playback ×%2</source>
+        <translation>Effective width %1 · playback ×%2</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="148"/>
+        <source> · fall %1 chart ms</source>
+        <translation> · fall %1 chart ms</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="77"/>
+        <source>Display preset</source>
+        <translation>Display preset</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Clean</source>
+        <translation>Clean</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Graded</source>
+        <translation>Graded</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Detailed</source>
+        <translation>Detailed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="78"/>
+        <source>Custom</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="90"/>
+        <source>Raw judgement range and contact bands</source>
+        <translation>Raw judgement range and contact bands</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="91"/>
+        <source>Graded tolerance (CTB base Dash)</source>
+        <translation>Graded tolerance (CTB base Dash)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="92"/>
+        <source>Effective tolerance</source>
+        <translation>Effective tolerance</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="94"/>
+        <source>Bottleneck markers</source>
+        <translation>Bottleneck markers</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="95"/>
+        <source>Show bottlenecks only</source>
+        <translation>Show bottlenecks only</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="96"/>
+        <source>Operation slack labels</source>
+        <translation>Operation slack labels</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Off</source>
+        <translation>Off</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Selected transitions</source>
+        <translation>Selected transitions</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>Visible at high zoom</source>
+        <translation>Visible at high zoom</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="101"/>
+        <source>Low slack (real ms)</source>
+        <translation>Low slack (real ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="192"/>
+        <source>Raw per-note geometry before movement constraints</source>
+        <translation>Raw per-note geometry before movement constraints</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="57"/>
+        <source>Ruleset and controls</source>
+        <translation>Ruleset and controls</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="60"/>
+        <source>Judgement parameters</source>
+        <translation>Judgement parameters</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="76"/>
+        <source>Speed and Mod</source>
+        <translation>Speed and Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="85"/>
+        <source>Analysis range</source>
+        <translation>Analysis range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="95"/>
+        <source>Overlay display</source>
+        <translation>Overlay display</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="96"/>
+        <source>Visualization mode</source>
+        <translation>Visualization mode</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>V1 · Judgement intervals</source>
+        <translation>V1 · Judgement intervals</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="97"/>
+        <source>V2 · AP operation envelope</source>
+        <translation>V2 · AP operation envelope</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="106"/>
+        <source>Raw judgement range</source>
+        <translation>Raw judgement range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="107"/>
+        <source>Raw grade contact bands</source>
+        <translation>Raw grade contact bands</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="110"/>
+        <source>PE switch windows</source>
+        <translation>PE switch windows</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="128"/>
+        <source>Smoothing</source>
+        <translation>Smoothing</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="130"/>
+        <source>Maximum gap (chart ms)</source>
+        <translation>Maximum gap (chart ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="131"/>
+        <source>AP overlay opacity</source>
+        <translation>AP overlay opacity</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="132"/>
+        <source>AP trend band</source>
+        <translation>AP trend band</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="133"/>
+        <source>Best fixed-step anchors</source>
+        <translation>Best fixed-step anchors</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="134"/>
+        <source>Common Best position</source>
+        <translation>Common Best position</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="135"/>
+        <source>Trend center</source>
+        <translation>Trend center</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="136"/>
+        <source>AP bottlenecks and position switches</source>
+        <translation>AP bottlenecks and position switches</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/dialogs/CatchAnalysisDialog.cpp" line="137"/>
+        <source>PE switch windows and slack</source>
+        <translation>PE switch windows and slack</translation>
     </message>
 </context>
 <context>
@@ -8109,6 +8757,290 @@ Target: %4 %5</translation>
         <source>The chart rejected this edit.</source>
         <translation>The chart rejected this edit.</translation>
     </message>
+
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="175"/>
+        <source>Select a note to see its catch analysis.</source>
+        <translation>Select a note to see its catch analysis.</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="181"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch analysis pending</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="258"/>
+        <source>Catch analysis</source>
+        <translation>Catch analysis</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="323"/>
+        <source>Current configuration</source>
+        <translation>Current configuration</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="324"/>
+        <source>Model</source>
+        <translation>Model</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="325"/>
+        <source>Playback</source>
+        <translation>Playback</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="327"/>
+        <source>Malody Speed</source>
+        <translation>Malody Speed</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="328"/>
+        <source>Catcher width</source>
+        <translation>Catcher width</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="333"/>
+        <source>Selection statistics</source>
+        <translation>Selection statistics</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="357"/>
+        <source>Normal notes</source>
+        <translation>Normal notes</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="358"/>
+        <source>Judgement steps</source>
+        <translation>Judgement steps</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="359"/>
+        <source>Empty fixed-step ranges</source>
+        <translation>Empty fixed-step ranges</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="360"/>
+        <source>Unknown transitions</source>
+        <translation>Unknown transitions</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="361"/>
+        <source>Hyper activations</source>
+        <translation>Hyper activations</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="362"/>
+        <source>Minimum incoming slack (real ms)</source>
+        <translation>Minimum incoming slack (real ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="375"/>
+        <source>Rain rewards</source>
+        <translation>Rain rewards</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="376"/>
+        <source>Collected on modeled path</source>
+        <translation>Collected on modeled path</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="377"/>
+        <source>Unknown</source>
+        <translation>Unknown</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="385"/>
+        <source>Judgement ranges</source>
+        <translation>Judgement ranges</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="386"/>
+        <source>Raw X</source>
+        <translation>Raw X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="388"/>
+        <source>Ordered CTB X</source>
+        <translation>Ordered CTB X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="392"/>
+        <source>Joint fixed-step X</source>
+        <translation>Joint fixed-step X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="392"/>
+        <source>Empty</source>
+        <translation>Empty</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="394"/>
+        <source>Hyper state</source>
+        <translation>Hyper state</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="394"/>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Conservative</source>
+        <translation>Conservative</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="396"/>
+        <source>Notes at this step</source>
+        <translation>Notes at this step</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="399"/>
+        <source>Hyper target X</source>
+        <translation>Hyper target X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="403"/>
+        <source>Hyper multiplier</source>
+        <translation>Hyper multiplier</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Cool</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="406"/>
+        <source>Good</source>
+        <translation>Good</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="417"/>
+        <source>Grades · window and duration (real ms)</source>
+        <translation>Grades · window and duration (real ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="425"/>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="428"/>
+        <source>Movement</source>
+        <translation>Movement</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="430"/>
+        <source>Slack (real ms)</source>
+        <translation>Slack (real ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="433"/>
+        <source>Window upper bound (real ms)</source>
+        <translation>Window upper bound (real ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Confidence</source>
+        <translation>Confidence</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="437"/>
+        <source>Previous → Current</source>
+        <translation>Previous → Current</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="438"/>
+        <source>Current → Next</source>
+        <translation>Current → Next</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="442"/>
+        <source>Chart times</source>
+        <translation>Chart times</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="452"/>
+        <source>Absolute time (chart ms)</source>
+        <translation>Absolute time (chart ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="453"/>
+        <source>Note time</source>
+        <translation>Note time</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="461"/>
+        <source>Previous PE switch</source>
+        <translation>Previous PE switch</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="462"/>
+        <source>Next PE switch</source>
+        <translation>Next PE switch</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="464"/>
+        <source>Grades · window and duration (chart ms)</source>
+        <translation>Grades · window and duration (chart ms)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="327"/>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="337"/>
+        <source>Mod</source>
+        <translation>Mod</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="342"/>
+        <source>Judge</source>
+        <translation>Judge</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="431"/>
+        <source>Best / AP</source>
+        <translation>Best / AP</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="433"/>
+        <source>Best fixed-step X</source>
+        <translation>Best fixed-step X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="435"/>
+        <source>Step status</source>
+        <translation>Step status</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="437"/>
+        <source>Local fixed-step range</source>
+        <translation>Local fixed-step range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="442"/>
+        <source>Best ordered X (base Dash)</source>
+        <translation>Best ordered X (base Dash)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="476"/>
+        <source>Fixed-step position</source>
+        <translation>Fixed-step position</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="476"/>
+        <source>Switch required</source>
+        <translation>Switch required</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="482"/>
+        <source>Common Best X</source>
+        <translation>Common Best X</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/review/NoteInspector.cpp" line="483"/>
+        <source>Common Best width</source>
+        <translation>Common Best width</translation>
+    </message>
 </context>
 <context>
     <name>ChartMergeDialog</name>
@@ -8350,6 +9282,170 @@ Target: %4 %5</translation>
         <location filename="../../src/controller/ChartController.cpp" line="915"/>
         <source>Replace BPM list</source>
         <translation>Replace BPM list</translation>
+    </message>
+</context>
+<context>
+    <name>ChartToleranceOverlay</name>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp"/>
+        <source>No overlay layers enabled</source>
+        <translation>No overlay layers enabled</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp"/>
+        <source>Catch overlay</source>
+        <translation>Catch overlay</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="73"/>
+        <source>Raw range</source>
+        <translation>Raw range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="68"/>
+        <source>Best</source>
+        <translation>Best</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="69"/>
+        <source>Cool</source>
+        <translation>Cool</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="70"/>
+        <source>Good</source>
+        <translation>Good</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="76"/>
+        <source>First-contact range</source>
+        <translation>First-contact range</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="77"/>
+        <source>Unresolved first contact</source>
+        <translation>Unresolved first contact</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="79"/>
+        <source>PE switch window</source>
+        <translation>PE switch window</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="81"/>
+        <source>CTB contact region</source>
+        <translation>CTB contact region</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="84"/>
+        <source>Dash envelope</source>
+        <translation>Dash envelope</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="86"/>
+        <source>Rain rewards</source>
+        <translation>Rain rewards</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="107"/>
+        <source>Catch analysis pending</source>
+        <translation>Catch analysis pending</translation>
+    </message>
+
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="136"/>
+        <source>No complete fixed-step route</source>
+        <translation>No complete fixed-step route</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="167"/>
+        <source>CTB contact region (base Dash)</source>
+        <translation>CTB contact region (base Dash)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="172"/>
+        <source>Cool+ only</source>
+        <translation>Cool+ only</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="173"/>
+        <source>Good+ only (base Dash)</source>
+        <translation>Good+ only (base Dash)</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="176"/>
+        <source>Raw range and contact bands</source>
+        <translation>Raw range and contact bands</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="181"/>
+        <source>Tight or narrow</source>
+        <translation>Tight or narrow</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="183"/>
+        <source>Hyper required</source>
+        <translation>Hyper required</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="184"/>
+        <source>Empty fixed step</source>
+        <translation>Empty fixed step</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="186"/>
+        <source>Insufficient movement</source>
+        <translation>Insufficient movement</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="190"/>
+        <source>Slack in real ms</source>
+        <translation>Slack in real ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="457"/>
+        <source>%1 ms</source>
+        <translation>%1 ms</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="171"/>
+        <source>V2 · PE AP trend</source>
+        <translation>V2 · PE AP trend</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="173"/>
+        <source>Best fixed-step anchors</source>
+        <translation>Best fixed-step anchors</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="175"/>
+        <source>Common Best position</source>
+        <translation>Common Best position</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="177"/>
+        <source>Trend center</source>
+        <translation>Trend center</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="180"/>
+        <source>Narrow or point overlap</source>
+        <translation>Narrow or point overlap</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="181"/>
+        <source>Position switch required</source>
+        <translation>Position switch required</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="208"/>
+        <source>Raw grade contact bands</source>
+        <translation>Raw grade contact bands</translation>
+    </message>
+    <message>
+        <location filename="../../src/ui/CustomWidgets/ChartCanvas/ChartToleranceOverlay.cpp" line="242"/>
+        <source>Tight switch</source>
+        <translation>Tight switch</translation>
     </message>
 </context>
 </TS>

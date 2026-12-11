@@ -41,6 +41,7 @@ class RealtimePreviewWidget;
 class PluginActionPanel;
 class ChartStatsPanel;
 class DetailedStatsDialog;
+namespace CatchAnalysis { class Service; }
 class ChartMergeDialog;
 class WorkbenchLayout;
 class CommandRouter;
@@ -93,6 +94,7 @@ public:
     MetaEditPanel *metaPanel = nullptr;
     ChartStatsPanel *statsPanel = nullptr;
     DetailedStatsDialog *detailedStatsDialog = nullptr;
+    CatchAnalysis::Service *catchAnalysis = nullptr;
     QPointer<ChartMergeDialog> chartMergeDialog;
     LeftPanel *leftPanel = nullptr;
     QAction *undoAction = nullptr;

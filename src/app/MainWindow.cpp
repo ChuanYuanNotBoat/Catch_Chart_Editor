@@ -20,6 +20,9 @@
 #include "ui/LeftPanel.h"
 #include "ui/ChartStatsPanel.h"
 #include "ui/dialogs/DetailedStatsDialog.h"
+#include "ui/dialogs/CatchAnalysisDialog.h"
+#include "ui/review/NoteInspector.h"
+#include "analysis/catch/CatchAnalysisService.h"
 #include "ui/dialogs/ChartMergeDialog.h"
 #include "model/ChartStatistics.h"
 #include "ui/dialogs/LogSettingsDialog.h"
@@ -1606,6 +1609,17 @@ MainWindow::MainWindow(ChartController *chartCtrl,
 
     setupUi();
     createCentralArea();
+    d->catchAnalysis = new CatchAnalysis::Service(d->chartController, this);
+    auto *catchLegend = new QLabel(d->workspaceContainer);
+    catchLegend->setObjectName(QStringLiteral("catchOverlayLegend"));
+    catchLegend->setTextFormat(Qt::RichText);
+    catchLegend->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    catchLegend->setWordWrap(true);
+    catchLegend->setContentsMargins(10, 4, 10, 4);
+    catchLegend->setBackgroundRole(QPalette::AlternateBase);
+    catchLegend->setAutoFillBackground(true);
+    d->workspaceContainer->layout()->addWidget(catchLegend);
+    d->canvas->setCatchAnalysisService(d->catchAnalysis, catchLegend);
     connect(d->chartController, &ChartController::chartLoaded, this, [this] {
         d->playbackController->setLoopRange(0, 0, false);
     });
@@ -1836,6 +1850,8 @@ MainWindow::MainWindow(ChartController *chartCtrl,
     d->reviewWorkspace = new CceReview::ReviewWorkspace(d->chartController, d->selectionController,
                                                        d->canvas, this);
     d->reviewWorkspace->installMenus(d->commandRouter,d->mainToolBar);
+    if (auto *inspector = qobject_cast<CceReviewUi::NoteInspector *>(d->reviewWorkspace->inspector()))
+        inspector->setCatchAnalysisService(d->catchAnalysis);
     d->reviewWorkspace->installCommentSources(d->bpmPanel, d->metaPanel);
     connect(d->reviewWorkspace, &CceReview::ReviewWorkspace::statusMessage, this,
             [this](const QString &message) { statusBar()->showMessage(message, 10000); });
@@ -2182,6 +2198,15 @@ void MainWindow::createViewMenu()
         if (d->canvas)
             d->canvas->setSpectrumOverlayEnabled(enabled);
     });
+    auto *toleranceAction = viewMenu->addAction(tr("Catch Tolerance Overlay"));
+    toleranceAction->setObjectName(QStringLiteral("action.catch_tolerance_overlay"));
+    toleranceAction->setCheckable(true);
+    toleranceAction->setChecked(d->catchAnalysis->display().overlay);
+    connect(toleranceAction, &QAction::toggled, this, [this](bool enabled) {
+        auto display = d->catchAnalysis->display();
+        display.overlay = enabled;
+        d->catchAnalysis->setOptions(d->catchAnalysis->config(), display);
+    });
     QAction *bgImageAction = viewMenu->addAction(tr("Show Background Image"));
     bgImageAction->setCheckable(true);
     bgImageAction->setChecked(Settings::instance().backgroundImageEnabled());
@@ -2248,6 +2273,11 @@ void MainWindow::createSettingsMenu()
     connect(d->calibrateSkinAction, &QAction::triggered, this, &MainWindow::calibrateSkin);
     d->outlineAction = settingsMenu->addAction(tr("Outline Settings..."));
     connect(d->outlineAction, &QAction::triggered, this, &MainWindow::configureOutline);
+    auto *catchAnalysisAction = settingsMenu->addAction(tr("Catch Analysis…"));
+    catchAnalysisAction->setObjectName(QStringLiteral("action.catch_analysis_settings"));
+    connect(catchAnalysisAction, &QAction::triggered, this, [this] {
+        editCatchAnalysisOptions(this, *d->catchAnalysis, d->chartController->chart()->meta().speed);
+    });
     QAction *hyperfruitJudgeAction = settingsMenu->addAction(tr("Hyperfruit Judge..."));
     hyperfruitJudgeAction->setObjectName(QStringLiteral("hyperfruitJudgeAction"));
     connect(hyperfruitJudgeAction, &QAction::triggered, this, &MainWindow::configureHyperfruitJudge);
@@ -2738,7 +2768,11 @@ void MainWindow::createCentralArea()
 
     d->workspaceContainer = new QWidget(d->dockManager);
     d->workspaceContainer->setObjectName(QStringLiteral("chartWorkspaceRoot"));
-    QHBoxLayout *canvasLayout = new QHBoxLayout(d->workspaceContainer);
+    auto *workspaceLayout = new QVBoxLayout(d->workspaceContainer);
+    workspaceLayout->setContentsMargins(0, 0, 0, 0);
+    workspaceLayout->setSpacing(0);
+    auto *canvasLayout = new QHBoxLayout;
+    workspaceLayout->addLayout(canvasLayout, 1);
     canvasLayout->setContentsMargins(0, 0, 0, 0);
     canvasLayout->setSpacing(0);
     canvasLayout->addWidget(d->canvas, 1);
@@ -3209,6 +3243,29 @@ void MainWindow::openDetailedStatsDialog()
         // 非模态：show() 而非 exec()，主窗口操作不受阻塞；关闭仅隐藏、复用实例。
         d->detailedStatsDialog->setModal(false);
         d->detailedStatsDialog->setAttribute(Qt::WA_DeleteOnClose, false);
+        auto *summary = new QLabel(d->detailedStatsDialog);
+        summary->setTextFormat(Qt::PlainText);
+        summary->setWordWrap(true);
+        const int section = d->detailedStatsDialog->addSection(tr("Catch Analysis"));
+        d->detailedStatsDialog->setSectionContent(section, summary);
+        const auto refresh = [this, service = d->catchAnalysis, summary] {
+            const auto result = service->result();
+            summary->setText(result ? CatchAnalysis::summaryText(*result, service->config().playbackRate())
+                                    : tr("Catch analysis pending"));
+        };
+        connect(&Translator::instance(), &Translator::languageChanged, d->detailedStatsDialog,
+                [this, dialog = d->detailedStatsDialog, section, refresh] {
+                    dialog->setSectionTitle(section, tr("Catch Analysis"));
+                    refresh();
+                });
+        connect(d->catchAnalysis, &CatchAnalysis::Service::changed, summary, refresh);
+        connect(d->detailedStatsDialog, &QDialog::finished, d->catchAnalysis, [service = d->catchAnalysis] {
+            service->setConsumer(CatchAnalysis::Service::Consumer::Statistics, false);
+        });
+        connect(d->detailedStatsDialog, &DetailedStatsDialog::dialogClosed, d->catchAnalysis, [service = d->catchAnalysis] {
+            service->setConsumer(CatchAnalysis::Service::Consumer::Statistics, false);
+        });
+        refresh();
         if (d->statsPanel)
             d->detailedStatsDialog->setStatistics(d->statsPanel->statistics());
     }
@@ -3216,6 +3273,7 @@ void MainWindow::openDetailedStatsDialog()
     // stale data from a previous chart is not displayed after switching.
     if (d->statsPanel)
         d->detailedStatsDialog->setStatistics(d->statsPanel->statistics());
+    d->catchAnalysis->setConsumer(CatchAnalysis::Service::Consumer::Statistics, true);
     d->detailedStatsDialog->show();
     d->detailedStatsDialog->raise();
     d->detailedStatsDialog->activateWindow();

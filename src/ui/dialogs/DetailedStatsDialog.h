@@ -32,6 +32,7 @@ public:
     // ---- 预留接口模块 ----
     // 追加一个空分区，返回分区索引（按添加顺序，0 起始）。
     int addSection(const QString &title);
+    void setSectionTitle(int sectionIndex, const QString &title);
     // 将自定义内容挂到指定分区（索引为 addSection 的返回值）。
     void setSectionContent(int sectionIndex, QWidget *content);
 

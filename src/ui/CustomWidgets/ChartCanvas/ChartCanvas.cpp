@@ -1,6 +1,8 @@
 #include "ChartCanvas.h"
 #include "controller/ChartController.h"
 #include "ChartSpectrumOverlay.h"
+#include "ChartToleranceOverlay.h"
+#include "utils/Translator.h"
 #include "controller/SelectionController.h"
 #include "controller/PlaybackController.h"
 #include "audio/NoteSoundPlayer.h"
@@ -203,6 +205,8 @@ void ChartCanvas::setDisplayChart(const Chart *readOnlyChart)
 {
     cancelOperation();
     m_displayChart = readOnlyChart ? std::make_unique<Chart>(*readOnlyChart) : nullptr;
+    if (m_toleranceOverlay)
+        m_toleranceOverlay->updateDemand(m_hyperfruitEnabled, !m_displayChart);
     invalidateChartCaches(true);
     RainRewardGenerator::instance().invalidate();
     update();
@@ -604,6 +608,8 @@ void ChartCanvas::setHyperfruitEnabled(bool enabled)
         return;
     m_hyperfruitEnabled = enabled;
     m_noteRenderer->setHyperfruitEnabled(enabled);
+    if (m_toleranceOverlay)
+        m_toleranceOverlay->updateDemand(enabled, !m_displayChart);
     m_hyperCacheValid = false;
     update();
 }
@@ -786,6 +792,20 @@ void ChartCanvas::setMode(Mode mode)
         unsetCursor();
     }
     update();
+}
+
+void ChartCanvas::setCatchAnalysisService(CatchAnalysis::Service *service, QLabel *legend)
+{
+    m_toleranceOverlay = new ChartToleranceOverlay(this, service, legend);
+    const auto refresh = [this] {
+        if (m_toleranceOverlay->updateDemand(m_hyperfruitEnabled, !m_displayChart))
+            m_hyperCacheValid = false;
+        update();
+    };
+    connect(service, &CatchAnalysis::Service::changed, this, refresh);
+    if (legend)
+        connect(&Translator::instance(), &Translator::languageChanged, this, refresh);
+    refresh();
 }
 
 void ChartCanvas::setSpectrumOverlayEnabled(bool enabled)
