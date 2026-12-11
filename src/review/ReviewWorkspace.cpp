@@ -4,6 +4,8 @@
 #include "controller/ChartController.h"
 #include "controller/SelectionController.h"
 #include "ui/CustomWidgets/ChartCanvas/ChartCanvas.h"
+#include "ui/PaneContainer.h"
+#include "ui/WorkbenchLayout.h"
 #include "ui/review/NoteInspector.h"
 #include "file/ChartIO.h"
 #include "utils/FileUtils.h"
@@ -212,7 +214,12 @@ ReviewWorkspace::~ReviewWorkspace()
     }
     if (m_selection)
         m_selection->setNotes(&m_controller->chart()->notes(), m_controller->revision());
-    setClassicWorkbench(nullptr);
+    if (m_classicWorkbench)
+    {
+        for (const auto &id : {QStringLiteral("layers"), QStringLiteral("comments"), QStringLiteral("review")})
+            if (auto *container = m_classicWorkbench->paneContainerForPane(id))
+                container->removePane(id);
+    }
     delete m_panel.data();
     delete m_inspector.data();
     // Workers own value snapshots, never widgets or this coordinator.

@@ -1931,7 +1931,6 @@ void MainWindow::createMenus()
     createHelpMenu();
     registerCanvasCommands();
     configureClassicSidebars();
-    applySidebarTheme();
 
     Logger::debug("Menus created");
 }
@@ -6255,7 +6254,8 @@ void MainWindow::applySidebarTheme()
     const QColor panelBorder = theme.border;
     const QColor panelDisabledText = theme.disabledText;
 
-    auto applyPanelStyle = [&](QWidget *panel, const QString &rootName, bool flatRoot = false)
+    auto applyPanelStyle = [&](QWidget *panel, const QString &rootName, bool flatRoot = false,
+                               const QString &additionalCss = {})
     {
         if (!panel)
             return;
@@ -6286,12 +6286,11 @@ void MainWindow::applySidebarTheme()
                                      panelDisabledText.name(), panelButtonHoverBg.name(), panelButtonPressedBg.name(), rootName,
                                      rootBorder);
 
-        panel->setStyleSheet(css);
+        panel->setStyleSheet(css + additionalCss);
     };
 
     if (d->workbenchLayout)
     {
-        applyPanelStyle(d->workbenchLayout, "classicWorkbench", true);
         const QString navigationCss = QString(
             "QWidget#classicSidebarHeader { background: %1; border-bottom: 1px solid %2; }"
             "QLabel#classicSidebarTitle { font-weight: 600; color: %3; padding-bottom: 2px; }"
@@ -6305,7 +6304,7 @@ void MainWindow::applySidebarTheme()
             "QTreeView::item { padding: 4px 2px; }")
             .arg(panelBg.name(), panelBorder.name(), theme.text.name(), theme.highlight.name(),
                  QApplication::palette().color(QPalette::HighlightedText).name());
-        d->workbenchLayout->setStyleSheet(d->workbenchLayout->styleSheet() + navigationCss);
+        applyPanelStyle(d->workbenchLayout, "classicWorkbench", true, navigationCss);
     }
     applyPanelStyle(d->leftPanel, "leftPanelRoot");
     if (d->floatingToolWindowsEnabled)

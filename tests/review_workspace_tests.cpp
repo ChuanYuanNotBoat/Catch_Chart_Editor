@@ -13,6 +13,7 @@
 #include "ui/BPMTimePanel.h"
 #include "ui/MetaEditPanel.h"
 #include "ui/LongRangeSelector.h"
+#include "ui/WorkbenchLayout.h"
 #include "app/MainWindow.h"
 #include "controller/PlaybackController.h"
 #include "audio/AudioPlayer.h"
@@ -410,19 +411,39 @@ private slots:
         QTRY_COMPARE(tree->topLevelItemCount(), 1);
         QCOMPARE(tree->topLevelItem(0)->text(1), QString("Add"));
     }
+    void coordinatorDestructionDetachesPresentationAndUndoCallbacks_data()
+    {
+        QTest::addColumn<bool>("embedded");
+        QTest::newRow("dialog") << false;
+        QTest::newRow("classic") << true;
+    }
     void coordinatorDestructionDetachesPresentationAndUndoCallbacks()
     {
+        QFETCH(bool, embedded);
         WorkspaceRig rig("lifetime");
         QVERIFY(start(rig));
         QString error;
         QVERIFY(rig.workspace->addCommentAtSelection("Undo callback", "TimePosition", &error));
         rig.workspace->showPanel();
         rig.workspace->setViewMode(2);
+        WorkbenchLayout *workbench = nullptr;
+        if (embedded)
+        {
+            workbench = new WorkbenchLayout(&rig.window);
+            rig.window.setCentralWidget(workbench);
+            rig.workspace->setClassicWorkbench(workbench);
+            QVERIFY(workbench->movePane(QStringLiteral("comments"), WorkbenchLayout::Part::BottomPanel));
+        }
         QPointer<QWidget> inspector = rig.workspace->inspector();
         QPointer<QDialog> panel = rig.window.findChild<QDialog *>("reviewWorkspaceWindow");
-        QVERIFY(inspector && panel);
+        QPointer<QTreeWidget> layers = rig.window.findChild<QTreeWidget *>("reviewLayers");
+        QPointer<QTreeWidget> comments = rig.window.findChild<QTreeWidget *>("reviewComments");
+        QVERIFY(inspector && panel && layers && comments);
         rig.workspace.reset();
-        QVERIFY(!inspector && !panel);
+        QVERIFY(!inspector && !panel && !layers && !comments);
+        if (workbench)
+            for (const auto &id : {QStringLiteral("layers"), QStringLiteral("comments"), QStringLiteral("review")})
+                QVERIFY(!workbench->panePart(id));
         QVERIFY(!rig.controller.isReadOnly());
         rig.selection.select(0);
         rig.controller.undo();
